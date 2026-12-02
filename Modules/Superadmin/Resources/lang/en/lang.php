@@ -103,6 +103,7 @@ return [
     'max_invoices' => 'Maximum Invoices limit reached.',
     'max_locations' => 'Maximum Locations limit reached.',
     'max_warehouses' => 'Maximum Warehouses limit reached.',
+    'max_businesses' => 'Maximum Businesses limit reached.',
     'all_subscriptions' => 'All Subscriptions',
     'package_expiry_alert_days' => 'Min days for subscription expiry alert',
     'edit_subscription' => 'Edit Subscription',

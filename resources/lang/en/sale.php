@@ -107,6 +107,8 @@ return [
     'ref_no' => 'Ref. No',
     'table_order' => 'Table Order',
     'foc' => 'Scheme Quantity',
+    'sale_scheme' => 'Sale Scheme',
+    'return_scheme' => 'Return Scheme',
     'scheme_qty' => 'Scheme Qty',
     'foc_qty' => 'FOC Qty',
     'sku' => 'SKU',

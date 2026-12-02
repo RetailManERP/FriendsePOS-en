@@ -1,3 +1,63 @@
+## Version 9.00.7
+
+### 2 December 2026 - Direct Sale Return Stock
+
+- Direct sale returns update available stock as soon as they are saved. Editing the returned quantity updates stock by the difference. The Stock Quantity Report counts each variation's stock once per location.
+
+### 2 December 2026 - POS Buttons After Dojo Payment
+
+- Fixed the POS buttons remaining disabled after Dojo payment confirmation. The POS is ready for the next sale after the receipt prompt.
+
+### 1 December 2026 - Sales Order Quantity on Add Sale
+
+- Fixed the Sales settings save so disabling **Enable Sales Order** hides **Sales Order Quantity** on product rows for the selected location.
+
+## Version 9.00.6
+
+### 1 December 2026 - Tax Report Column Sorting
+
+- Enabled header sorting for every Tax Report column on the Input Tax, Output Tax, Expense Tax, and Project Invoice Tax tabs. Tax amounts and returns sort by their signed numeric values.
+
+### 1 December 2026 - Classic Sale Invoice Tax Columns
+
+- **Show Tax Group Columns Separately** now prints a separate column for each group component on Classic sale invoice designs, including Classic v2–v8. Tax columns appear before the line totals, which are the rightmost columns.
+
+### 1 December 2026 - Delivery Note Return Date
+
+- Select a **Return Date** when recording a delivery note return. The field defaults to today. This date appears on the saved return and its printout.
+
+### 30 November 2026 - Customer Contact Payment Balance
+
+- **Pay Due Amount** on the main installation includes outstanding synced workstation invoices and prefills **Amount** from the displayed **Today Pay** total. The amount updates when invoice location or date filters change.
+
+### 30 November 2026 - Subscription Renewal Links
+
+- Expired-subscription notices now link to the tenant's subscription page. Old renewal bookmarks redirect to the correct page after sign-in.
+
+### 29 November 2026 - Delivery Note Returns
+
+- Use **Delivery Notes → Actions → Return Delivery Note** to record a partial or full return against a dispatched note. The return has its own printable document and appears in **Held & Delivery History**.
+- Quantities still owed on the sale go back to held stock for redelivery. Refunds and reductions to invoice quantities use **Sale Return**.
+
+### 29 November 2026 - Restaurant KOT Printing and Product Printer Filter
+
+- **Windows PrintService:** **Enable Printer Based Group KOT** sends the station tickets first and then one **GROUP KOT** to each configured **Path**. For stations sharing a path, the combined ticket includes their items and lists each order line once. A printer used as both a station and a path receives both tickets.
+- **Product Create and Edit:** **KOT Printer Name** supports multiple printers per product. Existing single-printer assignments stay selected and print as before.
+- **Product list and stock report:** The **KOT Printer Name** filter finds products assigned to the selected printer, including additional assignments. **All** clears the filter, which also applies to the Stock Report tab and its Excel export.
+- **New orders and reprints:** Fixed missing product lines on later station tickets. Grouped reprints use the grouped setting when separate quantity printing is off.
+
+### 25–28 November 2026 - Sales, Products, Pricing, and Offline Sync
+
+- **Scheme Quantity on sale returns (28 November)** — Direct and invoice-linked returns now record paid and scheme quantities separately, subject to the business setting and role permissions. Scheme-only returns restore stock without a refund. Product Stock History shows separate **Sale Scheme** and **Return Scheme** movements and reverses the scheme item's cost when it is returned.
+- **Contact Ledger shortcut (28 November)** — The top navigation opens a searchable list of permitted customers, suppliers, and barterers. Choosing a contact opens its Ledger tab.
+- **Offline users and table orders (27 November)** — **User List** can import staff profiles with login disabled and no security role. Users who can log in still need a cloud role that exists on the workstation. Sales uploaded from a workstation retain their table in the cloud. Retrying an eligible upload can restore a missing table link on the matching cloud invoice.
+- **Public pricing (27 November)** — The **Monthly** tab is available only when the **MONTHLY** selling price group is active. Eligible one-time offers show the introductory price next to the original price.
+- **Dojo by location (26 November)** — POS shows **Dojo Pay** for the selected location when that location has an API key and terminal. Each location uses its own account. Editing a payment on a sale spanning multiple registers avoids replaying earlier payments into the current register.
+- **Products list (26 November)** — Improved alignment between product headers and rows during horizontal scrolling and after the table resizes.
+- **Bulk invoice printing (26 November)** — Fixed **Reprint Invoices** failing when a reused invoice layout's settings had already been loaded.
+- **Invoice tax and Tax Report (25 November)** — Sale Create and Edit use the selected tax's calculation method in the receivable total. Sale Details shows invoice tax rates and places the inline discount and tax above the invoice discount and tax. **Reports → Tax Report → Tax Type** filters the report by the selected tax rate, including the applicable totals and A4 print.
+- **Offline location settings (25 November)** — Fixed **Offline Sync → Download → Location Settings** failing when the cloud sends fields absent from the workstation database, including Warehouse setups.
+
 ## Version 9.00.5
 
 **Release Date:** 2026-11-25

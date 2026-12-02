@@ -415,6 +415,10 @@ Summary of all tax collected and paid:
 - Tax paid on purchases (input tax)
 - Net tax payable or refundable
 
+Open **Reports → Tax Report**, then select a rate from **Tax Type** to filter by a tax configured in **Settings → Tax Rates**. The selection applies to the report results, tax totals, and **Print A4**. Choose **All** to clear it. In a sale's details, **Invoice Tax** shows the rate beside the tax amount, below the inline tax and invoice discount rows.
+
+Click any column header on **Input Tax**, **Output Tax**, **Expense Tax**, or **Project Invoice Tax** to sort the filtered results across all pages. Click the header again to reverse the sort. Tax columns sort by amount, including negative amounts on returns. **Payment Method** sorts by the label shown in the report.
+
 > 💡 **Tip:** Use this report when filing your tax returns. It gives you all the numbers you need.
 
 ### GST Reports (India)

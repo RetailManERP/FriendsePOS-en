@@ -53,6 +53,8 @@ The POS screen is designed for fast, face-to-face sales — like at a shop count
    - Click **Email** to send it to the customer
    - Click **New Sale** to start the next transaction
 
+For **Dojo Pay**, wait for **Payment Received**, then choose **Yes** or **No** at the receipt prompt. The sale clears and the right-side POS buttons become available for the next sale.
+
 📸 *[Screenshot: The POS screen with products in cart and the Pay button highlighted]*
 
 📸 *[Screenshot: The payment popup showing amount received, change due, and payment method]*
@@ -299,6 +301,18 @@ When choosing a customer on a return form, search results display the customer's
 
 📸 *[Screenshot: The sell return form showing items being returned]*
 
+### Direct sale returns
+
+In **Sale Returns**, click **Add** to start a direct return. Select the customer and return location, enter the returned quantities, and save. Available stock updates immediately at that location. Editing a saved return applies the difference between the old and new quantities. Open or reload **Products → Stock Quantity Report** to check the updated quantities.
+
+### Return scheme items
+
+1. In **Business Settings → Sale**, enable **Enable Scheme Quantity** for the location. In the user's security role, grant **Enable Scheme Quantity Column** and allow the user to edit it.
+2. On a direct sale return or a return opened from the original invoice, enter paid units in **Return Quantity** and free units in **Scheme Quantity**. The same fields are available when editing a return.
+3. For a scheme-only return, enter zero paid units and save the scheme quantity. Stock increases by the returned units and the refund stays at zero. For an invoice-linked return, the scheme quantity is limited to the scheme units on the original sale.
+
+In **Product Stock History**, look for separate **Sale Scheme** and **Return Scheme** rows. A scheme sale reduces profit by the item's cost, and a scheme return adds that cost back.
+
 ---
 
 ## Offline Sales Synchronization
@@ -308,6 +322,8 @@ When choosing a customer on a return form, search results display the customer's
 3. On the cloud application, open the Sales list and confirm the invoice and its payment status.
 
 Sale payments are uploaded with their sale so a locally paid invoice can remain **Paid** in the cloud. After sale synchronization, new and existing invoice payments are reconciled against the cloud invoice and the cloud status is checked before local rows are marked synced. Confirm the status in the cloud Sales list after synchronization completes. If it remains **Due**, check the sync result for the failed invoice.
+
+For a table order, check the **Table** column in the cloud Sales or POS list after uploading. If a matching workstation invoice was uploaded with a blank table, retry the upload to restore its table when the sale qualifies for retry.
 
 ---
 
@@ -359,7 +375,7 @@ Track deliveries for your sales:
 | **Default Customer** | The customer used for walk-in sales | **Settings → Business Settings → POS Sale** |
 | **Require Customer** | Force staff to select a customer for every sale | **Settings → Business Settings → POS Sale** |
 | **Sale Prefix** | Prefix for sale invoice numbers (e.g., "INV") | **Settings → Business Settings → Prefixes** |
-| **Enable Sales Orders** | Show/hide the Sales Orders feature | **Settings → Business Settings → Sale** |
+| **Enable Sales Order** | Controls the Sales Orders feature and the **Sales Order Quantity** shown beneath products on **Add Sale** for the selected location | **Settings → Business Settings → Sale** |
 | **Enable Quotations** | Show/hide the Quotations feature | **Settings → Business Settings → Sale** |
 | **Enable Shipping** | Show/hide shipping fields on sales | **Settings → Business Settings → Sale** |
 | **Sale Price Tax** | Whether selling prices include tax or not | **Settings → Business Settings → Sale** |
@@ -432,6 +448,15 @@ When **Enable Delivery Notes** is on and the user has the **Create Delivery Note
 From **Sales → Delivery Notes**, open a note using its **View** action and select **Print** to open the HTML Crystal style preview. Use the preview toolbar to zoom or adjust text, then print the delivery note on A4. Each customer/delivery pair has a row number and appears on the same row; the right column shows delivery/address details without repeating the customer name or invoice number. Customer Info keeps the customer name and invoice number on one line and lists each invoice's assigned commission agents (using the configured labels) and value. Both columns use compact spacing, customer names match the invoice text size, the Customer Group label is regular weight, and empty-address placeholders are omitted.
 
 The label used for Customer Group in Delivery Note details is configurable in **Business Settings → Merchant**. It defaults to **Customer Group**. Product names and delivered quantities print in regular weight while table headers remain emphasized.
+
+## Return a delivery note
+
+1. Open **Sales → Delivery Notes**. Find the original note with status **On the way** or **Completed**.
+2. Select **Actions → Return Delivery Note**. The page shows the original invoice, the products dispatched, and the quantity still available to return. The action is available to staff who can view and create delivery notes.
+3. Choose the **Return Date**, which defaults to today. Enter the quantities received back, add a reason if needed, and click **Save Return**. You can return the rest later.
+4. Open the new return in **Delivery Notes** using **Actions → View**. Select **Print** for a copy that shows the selected date and references the original note.
+
+Returned quantities still owed on the sale go back to held stock for redelivery and appear in **Held & Delivery History**. To refund the customer or reduce the invoice quantity, use **Sale Return**.
 
 ## Filter sales by commission agents
 

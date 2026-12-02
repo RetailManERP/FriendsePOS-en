@@ -120,6 +120,8 @@ The Products list is paginated so large catalogues can be browsed without loadin
 
 Use the **Supplier** report filter to show products assigned to that supplier as their default supplier. Selecting a supplier reloads the list from the first page and updates the filtered result count.
 
+To check printer assignments, open **Report Filters** and choose a **KOT Printer Name**. Products assigned to the selected printer appear whether it is their only printer or one of several. Choose **All** to clear the filter. The same selection applies to the **Stock Report** tab and its Excel export.
+
 ## How to Edit a Product
 
 1. Go to **Products → List Products**.
@@ -129,6 +131,12 @@ Use the **Supplier** report filter to show products assigned to that supplier as
 5. Make your changes and click **Update**.
 
 📸 *[Screenshot: The product list with the Actions dropdown showing Edit option]*
+
+### Assign KOT printers to a product
+
+1. Open **Add Product** or **Edit** for the product you want to print. If the printer field is hidden, open **Business Settings → Product** and turn on **Enable KOT Printer + Prepration Time**.
+2. Select one or more stations in **KOT Printer Name** and save. An existing single-printer assignment stays selected when you open the product to edit it.
+3. When an order's KOT prints, each selected station receives that product. If the stations share a **Path**, the combined **GROUP KOT** lists each order line once. See **Tables, Kitchen & Service** for the PrintService and Path setup.
 
 ## Review product stock history from product search
 

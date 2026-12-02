@@ -22,14 +22,14 @@
                             }
                         },
                         columns: [
-                            { data: 'transaction_date', name: 'transaction_date' },
-                            { data: 'invoice_no', name: 'invoice_no' },
+                            { data: 'transaction_date', name: 'transactions.transaction_date' },
+                            { data: 'invoice_no', name: 'transactions.invoice_no' },
                             { data: 'contact_name', name: 'c.name' },
                             { data: 'tax_number', name: 'c.tax_number' },
-                            { data: 'total_before_tax', name: 'total_before_tax', className: 'text-right' },
-                            { data: 'discount_amount', name: 'discount_amount', className: 'text-right' },
+                            { data: 'total_before_tax', name: 'transactions.total_before_tax', className: 'text-right' },
+                            { data: 'discount_amount', name: 'transactions.discount_amount', className: 'text-right' },
                             <?php $__currentLoopData = $taxes; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $tax): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            { data: "tax_<?php echo e($tax['id'], false); ?>", searchable: false, orderable: false, className: 'text-right' },
+                            { data: "tax_<?php echo e($tax['id'], false); ?>", searchable: false, className: 'text-right' },
                             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                         ],
                         fnDrawCallback: function(oSettings) {

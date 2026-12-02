@@ -27,6 +27,7 @@ If your business serves food or beverages, {application_name} includes a full se
 ### Workstation synchronization
 
 - To download the table catalog, open **Offline Sync → Download → Tables**. If the cloud returns **403**, verify **Access tables** and Connector API access for the cloud account used by the workstation's sync token. The download includes occupied tables in that account's permitted locations.
+- Use **Location Settings** in the same tab to download the workstation's locations, including Warehouse setups. Run **Security Role** before **User List**. Staff profiles with login disabled can download without a role. For anyone who can log in, assign a role on the cloud and sync that role before retrying the user download.
 - On the workstation, leave the offline **POS** page open for automatic sales uploads every **10 minutes** and settings downloads every **30 minutes**. Use **Offline Sync** to run a manual sync when needed.
 
 ## 1. Table Management
@@ -90,6 +91,16 @@ The kitchen display shows chefs what to prepare, in real time.
 3. The card moves to the "Ready" section or disappears.
 
 📸 *[Screenshot: Clicking the Mark as Ready button on an order card]*
+
+### Print station tickets and a combined GROUP KOT
+
+1. On the Windows workstation that sends the tickets, open **Hardware Setup**. Install or start **Windows Hardware Service (PrintService)**, then click **Test connection** and confirm the status shows **Connected**. Click **Refresh printers** to verify the Windows queue names, then click **Save hardware setup** to enable the service for this workstation.
+2. Open **Settings → Receipt Printers**. Set each station's **Connection Type** to **Windows** and its **Printer Name** to its Windows queue name. In **Path**, enter the Windows queue name for its combined ticket. Give stations the same **Path** to combine their items on one ticket.
+3. In **Business Settings**, select the business location under **Location-based Settings**, open **POS**, and turn on **Enable Printer Based Group KOT**. Save the settings. For a Take Away action that should print a combined ticket, leave **Print Qty seperatly on KOT** cleared.
+4. Add or edit a product and select its stations in **KOT Printer Name**. To show this field, enable **Enable KOT Printer + Prepration Time** in **Business Settings → Product**.
+5. Send the order from POS with KOT printing enabled. To print the same tickets again for an existing order, use its **Print KOT** or **Reprint KOT** action. Your role may require approval for a reprint.
+
+For example, if **Bar**, **Meat Shop**, **Live Kitchen**, and **Chinese** all use **CHINESE** as their **Path**, POS sends four station tickets and then one **GROUP KOT** to **CHINESE** containing the items from all four stations. A product assigned to both **Meat Shop** and **Live Kitchen** appears on both station tickets and once on the combined ticket, at its ordered quantity. Each distinct **Path** receives its own combined ticket for the stations using it.
 
 ---
 

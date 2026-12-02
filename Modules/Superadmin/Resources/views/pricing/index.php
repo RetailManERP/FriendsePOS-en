@@ -358,7 +358,7 @@
             'PACKAGE#user_count' => ['input_id' => 'user_count', 'name' => 'user_count', 'minus_id' => 'minus_user', 'plus_id' => 'plus_user', 'desc' => 'Per additional user'],
         ];
 
-        $getPricingMeta = function ($product) {
+        $getPricingMeta = function ($product) use ($catalogDiscounts) {
             $variation = $product->variations[0] ?? null;
             $yearlyPrice = $variation->sell_price_inc_tax ?? 0;
             $monthlyGroupPrice = !empty($variation->group_prices) ? $variation->group_prices->first(function ($groupPrice) {
@@ -375,6 +375,9 @@
             if (empty($onetimePrice) || (float) $onetimePrice <= 0) {
                 $onetimePrice = null;
             }
+            $originalOnetimePrice = $onetimePrice;
+            $discounted = \App\Services\CatalogDiscounts::apply($onetimePrice, $catalogDiscounts[$variation->id ?? 0] ?? null);
+            if ($discounted !== null && $discounted > 0 && $discounted < $onetimePrice) $onetimePrice = $discounted;
             $annualizedMonthlyPrice = !is_null($monthlyPrice) ? ($monthlyPrice * 12) : null;
             $yearlySavingsPercentage = null;
 
@@ -386,6 +389,7 @@
                 'yearly_price' => $yearlyPrice,
                 'monthly_price' => $monthlyPrice,
                 'onetime_price' => $onetimePrice,
+                'original_onetime_price' => $originalOnetimePrice,
                 'has_monthly_price' => !is_null($monthlyPrice),
                 'has_onetime_price' => !is_null($onetimePrice),
                 'yearly_savings_percentage' => $yearlySavingsPercentage,
@@ -474,7 +478,18 @@
                  $formated_number .= " " . session("currency")["symbol"];
             } */
             echo $formated_number; ?></div>
-                                <div class="pkg-price-onetime hidden display_currency" data-currency_symbol="true"><?php 
+                                <?php if($pricingMeta['original_onetime_price'] > $pricingMeta['onetime_price']): ?><div class="pkg-price-onetime hidden">Selling Price: <del class="display_currency" data-currency_symbol="true"><?php 
+            $formated_number = "";
+            /* if (session("business.currency_symbol_placement") == "before") {
+                 $formated_number .= session("currency")["symbol"] . " ";
+            }*/ 
+            $formated_number .= number_format((float) $pricingMeta['original_onetime_price'], session("business.currency_precision", 2) , session("currency")["decimal_separator"], session("currency")["thousand_separator"]);
+
+            /* if (session("business.currency_symbol_placement") == "after") {
+                 $formated_number .= " " . session("currency")["symbol"];
+            } */
+            echo $formated_number; ?></del> · Introductory Price</div><?php endif; ?>
+                                <div class="pkg-price-onetime hidden display_currency" data-price-kind="discounted" data-currency_symbol="true"><?php 
             $formated_number = "";
             /* if (session("business.currency_symbol_placement") == "before") {
                  $formated_number .= session("currency")["symbol"] . " ";
@@ -524,7 +539,18 @@
                  $formated_number .= " " . session("currency")["symbol"];
             } */
             echo $formated_number; ?></div>
-                                <div class="pkg-price-onetime hidden display_currency" data-currency_symbol="true"><?php 
+                                <?php if($pricingMeta['original_onetime_price'] > $pricingMeta['onetime_price']): ?><div class="pkg-price-onetime hidden">Selling Price: <del class="display_currency" data-currency_symbol="true"><?php 
+            $formated_number = "";
+            /* if (session("business.currency_symbol_placement") == "before") {
+                 $formated_number .= session("currency")["symbol"] . " ";
+            }*/ 
+            $formated_number .= number_format((float) $pricingMeta['original_onetime_price'], session("business.currency_precision", 2) , session("currency")["decimal_separator"], session("currency")["thousand_separator"]);
+
+            /* if (session("business.currency_symbol_placement") == "after") {
+                 $formated_number .= " " . session("currency")["symbol"];
+            } */
+            echo $formated_number; ?></del> · Introductory Price</div><?php endif; ?>
+                                <div class="pkg-price-onetime hidden display_currency" data-price-kind="discounted" data-currency_symbol="true"><?php 
             $formated_number = "";
             /* if (session("business.currency_symbol_placement") == "before") {
                  $formated_number .= session("currency")["symbol"] . " ";
@@ -577,7 +603,18 @@
                  $formated_number .= " " . session("currency")["symbol"];
             } */
             echo $formated_number; ?></div>
-                                <div class="pkg-price-onetime hidden display_currency" data-currency_symbol="true"><?php 
+                                <?php if($pricingMeta['original_onetime_price'] > $pricingMeta['onetime_price']): ?><div class="pkg-price-onetime hidden">Selling Price: <del class="display_currency" data-currency_symbol="true"><?php 
+            $formated_number = "";
+            /* if (session("business.currency_symbol_placement") == "before") {
+                 $formated_number .= session("currency")["symbol"] . " ";
+            }*/ 
+            $formated_number .= number_format((float) $pricingMeta['original_onetime_price'], session("business.currency_precision", 2) , session("currency")["decimal_separator"], session("currency")["thousand_separator"]);
+
+            /* if (session("business.currency_symbol_placement") == "after") {
+                 $formated_number .= " " . session("currency")["symbol"];
+            } */
+            echo $formated_number; ?></del> · Introductory Price</div><?php endif; ?>
+                                <div class="pkg-price-onetime hidden display_currency" data-price-kind="discounted" data-currency_symbol="true"><?php 
             $formated_number = "";
             /* if (session("business.currency_symbol_placement") == "before") {
                  $formated_number .= session("currency")["symbol"] . " ";
@@ -649,7 +686,18 @@
                  $formated_number .= " " . session("currency")["symbol"];
             } */
             echo $formated_number; ?></div>
-                            <div class="pkg-price-onetime hidden display_currency" data-currency_symbol="true"><?php 
+                            <?php if($pricingMeta['original_onetime_price'] > $pricingMeta['onetime_price']): ?><div class="pkg-price-onetime hidden">Selling Price: <del class="display_currency" data-currency_symbol="true"><?php 
+            $formated_number = "";
+            /* if (session("business.currency_symbol_placement") == "before") {
+                 $formated_number .= session("currency")["symbol"] . " ";
+            }*/ 
+            $formated_number .= number_format((float) $pricingMeta['original_onetime_price'], session("business.currency_precision", 2) , session("currency")["decimal_separator"], session("currency")["thousand_separator"]);
+
+            /* if (session("business.currency_symbol_placement") == "after") {
+                 $formated_number .= " " . session("currency")["symbol"];
+            } */
+            echo $formated_number; ?></del> · Introductory Price</div><?php endif; ?>
+                            <div class="pkg-price-onetime hidden display_currency" data-price-kind="discounted" data-currency_symbol="true"><?php 
             $formated_number = "";
             /* if (session("business.currency_symbol_placement") == "before") {
                  $formated_number .= session("currency")["symbol"] . " ";
@@ -698,7 +746,18 @@
                  $formated_number .= " " . session("currency")["symbol"];
             } */
             echo $formated_number; ?></div>
-                            <div class="pkg-price-onetime hidden display_currency" data-currency_symbol="true"><?php 
+                            <?php if($pricingMeta['original_onetime_price'] > $pricingMeta['onetime_price']): ?><div class="pkg-price-onetime hidden">Selling Price: <del class="display_currency" data-currency_symbol="true"><?php 
+            $formated_number = "";
+            /* if (session("business.currency_symbol_placement") == "before") {
+                 $formated_number .= session("currency")["symbol"] . " ";
+            }*/ 
+            $formated_number .= number_format((float) $pricingMeta['original_onetime_price'], session("business.currency_precision", 2) , session("currency")["decimal_separator"], session("currency")["thousand_separator"]);
+
+            /* if (session("business.currency_symbol_placement") == "after") {
+                 $formated_number .= " " . session("currency")["symbol"];
+            } */
+            echo $formated_number; ?></del> · Introductory Price</div><?php endif; ?>
+                            <div class="pkg-price-onetime hidden display_currency" data-price-kind="discounted" data-currency_symbol="true"><?php 
             $formated_number = "";
             /* if (session("business.currency_symbol_placement") == "before") {
                  $formated_number .= session("currency")["symbol"] . " ";
@@ -750,7 +809,18 @@
                  $formated_number .= " " . session("currency")["symbol"];
             } */
             echo $formated_number; ?></div>
-                            <div class="pkg-price-onetime hidden display_currency" data-currency_symbol="true"><?php 
+                            <?php if($pricingMeta['original_onetime_price'] > $pricingMeta['onetime_price']): ?><div class="pkg-price-onetime hidden">Selling Price: <del class="display_currency" data-currency_symbol="true"><?php 
+            $formated_number = "";
+            /* if (session("business.currency_symbol_placement") == "before") {
+                 $formated_number .= session("currency")["symbol"] . " ";
+            }*/ 
+            $formated_number .= number_format((float) $pricingMeta['original_onetime_price'], session("business.currency_precision", 2) , session("currency")["decimal_separator"], session("currency")["thousand_separator"]);
+
+            /* if (session("business.currency_symbol_placement") == "after") {
+                 $formated_number .= " " . session("currency")["symbol"];
+            } */
+            echo $formated_number; ?></del> · Introductory Price</div><?php endif; ?>
+                            <div class="pkg-price-onetime hidden display_currency" data-price-kind="discounted" data-currency_symbol="true"><?php 
             $formated_number = "";
             /* if (session("business.currency_symbol_placement") == "before") {
                  $formated_number .= session("currency")["symbol"] . " ";

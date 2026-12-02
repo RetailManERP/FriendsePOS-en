@@ -1,5 +1,63 @@
 # Version Log
 
+## 2 December 2026 - Direct Sale Return Stock
+
+- Saving or editing a direct sale return updates available stock immediately at the return location. The Stock Quantity Report uses one active stock record per variation and location.
+
+## 2 December 2026 - POS Buttons After Dojo Payment
+
+- POS resets the sale and re-enables the right-side buttons after a Dojo payment is captured or successfully reconciled.
+
+## 1 December 2026 - Sales Order Quantity on Add Sale
+
+- Turning off **Enable Sales Order** now saves the disabled setting for the selected location. **Add Sale** hides **Sales Order Quantity** on product rows for that location.
+
+## 1 December 2026 - Tax Report Column Sorting
+
+- All Tax Report columns can be sorted from their headers, including **Payment Method** and individual tax rates. Sorting applies to all filtered rows on each tab.
+
+## 1 December 2026 - Classic Sale Invoice Tax Columns
+
+- **Classic for Sale** and **Classic v2–v8 for Sale** now follow **Show Tax Group Columns Separately**. The tax columns print before the line totals, which appear at the far right of the product table.
+
+## 1 December 2026 - Delivery Note Return Date
+
+- **Return Delivery Note** now has a **Return Date** field that defaults to today. The selected date is used in the Delivery Notes list, printout, and Held & Delivery History.
+
+## 30 November 2026 - Customer Contact Payment Balance
+
+- Customer Contact Payment on the main installation includes outstanding invoices synced from workstations. **Amount** matches **Today Pay** for the displayed invoices and updates when location or date filters change. The app rechecks synced sale balances before saving.
+
+## 30 November 2026 - Subscription Renewal Links
+
+- Fixed the **Subscribe** button in expired-subscription notices to open the tenant's subscription page at `/subscription`. The old URL redirects there after sign-in.
+
+## 29 November 2026 - Delivery Note Returns
+
+- Added **Return Delivery Note** to the Delivery Notes list for dispatched notes with quantities available to return. Staff can record partial or full returns and print a document linked to the original note.
+- Returned quantities still owed on the sale go back to held stock for redelivery. Return movements appear in **Held & Delivery History**. Invoice and payment adjustments use the separate **Sale Return** action.
+- Run the application update to add the delivery return fields.
+
+## 29 November 2026 - Restaurant KOT Printing and Product Printer Filter
+
+- **Windows printing:** With **Enable Printer Based Group KOT** on, PrintService queues the station tickets first, then sends one **GROUP KOT** to each configured **Path**. A printer can receive its station ticket and the combined ticket. The combined ticket lists each order line once when it is routed to multiple stations sharing that path.
+- **Product setup:** **KOT Printer Name** on Product Create and Edit accepts multiple printers. Existing single-printer assignments remain selected and continue to work.
+- **Products filter:** **Products → Report Filters → KOT Printer Name** matches any assigned printer. The filter also applies to the Stock Report tab and its Excel export.
+- **New orders and reprints:** Each station ticket reads the complete order before applying its own filter. POS keeps grouped printing active when separate quantity printing is off.
+- **Deployment:** Run the application update to add support for extra printer assignments. Configure additional assignments in each installation that prints KOTs.
+
+## 25–28 November 2026 - Version 9.00.6 Changes
+
+- **Scheme Quantity on sale returns (28 November)** — Direct and invoice-linked returns now record paid and scheme quantities separately, subject to the business setting and role permissions. Scheme-only returns restore stock without a refund. Product Stock History shows separate **Sale Scheme** and **Return Scheme** movements and reverses the scheme item's cost when it is returned.
+- **Contact Ledger shortcut (28 November)** — The top navigation opens a searchable list of permitted customers, suppliers, and barterers. Choosing a contact opens its Ledger tab.
+- **Offline users and table orders (27 November)** — **User List** can import staff profiles with login disabled and no security role. Users who can log in still need a cloud role that exists on the workstation. Sales uploaded from a workstation retain their table in the cloud. Retrying an eligible upload can restore a missing table link on the matching cloud invoice.
+- **Public pricing (27 November)** — The **Monthly** tab is available only when the **MONTHLY** selling price group is active. Eligible one-time offers show the introductory price next to the original price.
+- **Dojo by location (26 November)** — POS shows **Dojo Pay** for the selected location when that location has an API key and terminal. Each location uses its own account. Editing a payment on a sale spanning multiple registers avoids replaying earlier payments into the current register.
+- **Products list (26 November)** — Improved alignment between product headers and rows during horizontal scrolling and after the table resizes.
+- **Bulk invoice printing (26 November)** — Fixed **Reprint Invoices** failing when a reused invoice layout's settings had already been loaded.
+- **Invoice tax and Tax Report (25 November)** — Sale Create and Edit use the selected tax's calculation method in the receivable total. Sale Details shows invoice tax rates and places the inline discount and tax above the invoice discount and tax. **Reports → Tax Report → Tax Type** filters the report by the selected tax rate, including the applicable totals and A4 print.
+- **Offline location settings (25 November)** — Fixed **Offline Sync → Download → Location Settings** failing when the cloud sends fields absent from the workstation database, including Warehouse setups.
+
 ## 25 November 2026 - Stock Transfer Product Search
 
 - Fixed Add Stock Transfer so choosing **Location (From)** closes the dropdown and immediately enables **Product Search**. Product availability is based on the source location.

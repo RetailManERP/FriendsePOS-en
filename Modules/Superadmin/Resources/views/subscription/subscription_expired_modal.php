@@ -11,7 +11,7 @@
     </div>
 
     <div class="modal-footer">
-      <a href="<?php echo e(url('/superadmin/subscription'), false); ?>" class="btn btn-outline btn-default"><i class="fa fa-refresh"></i> <?php echo app('translator')->get( 'superadmin::lang.subscribe'); ?></a>
+      <a href="<?php echo e(route('subscription.index'), false); ?>" class="btn btn-outline btn-default"><i class="fa fa-refresh"></i> <?php echo app('translator')->get( 'superadmin::lang.subscribe'); ?></a>
       <button type="button" class="btn btn-outline" data-bs-dismiss="modal"><?php echo app('translator')->get( 'messages.close' ); ?></button>
     </div>
   </div><!-- /.modal-content -->

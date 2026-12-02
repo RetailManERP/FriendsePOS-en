@@ -129,6 +129,10 @@ Controls how sales work.
 
 📸 *[Screenshot: The Sale settings tab]*
 
+### Configure Dojo for each location
+
+In **Business Settings → Sale**, select a location and save that location's **Dojo API Key**. Then edit the same branch under **Business Locations**, click **Get Dojo Terminals**, and save its terminal. Repeat for each branch that takes Dojo payments. In POS, select the branch to use its configured account and see the **Dojo Pay** button.
+
 ---
 
 ## Tab 6: POS Sale
@@ -356,6 +360,8 @@ Go to **Settings → Business Locations** to manage your physical locations (sho
 
 Go to **Settings → Invoice Settings** to configure invoice numbering schemes and layouts.
 
+Under **Invoice Layouts**, open a **Classic for Sale** layout or one of its Classic v2–v8 variants. In **Product details to be shown**, enable **Show Tax Group Columns Separately** and save. The group taxes, such as **GST 18%** and **Further Tax**, print in separate columns before the line totals at the far right. Clear the setting to use the layout’s configured tax columns.
+
 ### Barcode Settings
 
 Go to **Settings → Barcode Settings** to configure how barcode labels are printed.
@@ -367,6 +373,10 @@ Go to **Settings → Tax Rates** to create and manage tax rates.
 ### Receipt Printers
 
 Go to **Settings → Receipt Printers** to set up thermal or network printers.
+
+### Renew your business subscription
+
+When an expired-subscription notice appears, click **Subscribe**. Sign in on your business's site if prompted, then choose an available package on the **Subscription** page. Use an account with access to package subscriptions.
 
 ---
 
