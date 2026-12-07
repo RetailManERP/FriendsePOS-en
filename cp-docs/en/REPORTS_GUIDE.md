@@ -37,7 +37,7 @@ The **Show 0 Sales** checkbox is off by default, so products without sales in th
 
 ### Monthly Deliveries V/S Stock Closing Report
 
-Use this report to review delivered quantities and the on-hand, held, and combined stock balance for each day in a selected month. It has the same month, location, category, subcategory, and subcategory 2 filters as the monthly sales report. Daily stock is shown as **On Hand + Held = Balance**. The report appears under **Reports → Stock Reports** when **Enable Delivery Notes** is enabled in Business Settings.
+Use this report to review delivered quantities and the on-hand, held, and combined stock balance for each day in a selected month. It has the same month, location, category, subcategory, and subcategory 2 filters as the monthly sales report. **Opening Stock** shows the previous month’s closing on-hand quantity. Purchases, sales, and sale returns dated in the selected month affect the daily balances from their transaction dates. Daily stock is shown as **On Hand + Held = Balance**. The report appears under **Reports → Stock Reports** when **Enable Delivery Notes** is enabled in Business Settings.
 
 The **Show 0 Delivery** checkbox is off by default, so products without delivery quantity in the selected month are hidden. Turn it on to include those products.
 
@@ -365,11 +365,13 @@ Open a product's event history from the Held Quantity Report's **Product stock h
 
 Use **Sale Invoice No.** or **Delivery Note No.** to find matching events. When filtering by either reference, related held or delivery rows remain visible. Click a sale invoice number to open the sale details modal. Click a delivery note number to open its delivery details modal; the sale invoice number shown below it also opens the sale details modal.
 
+A red sale invoice number means that product line still has quantity held for delivery. Pending delivery notes leave the quantity held. Partial deliveries reduce it, and delivery returns can add it back. Hover over the red invoice number or focus it with the keyboard to see the quantity still held. Click the invoice number to open the sale.
+
 Access requires **View Stock Report**, **View Product**, and **View Product Stock History** permissions, plus access to the selected Business Location.
 
 ### Stock Value Report
 
-Shows stock value and movement across the **Summary**, **Details**, **Categorized**, and **Location Details** tabs. Use **Print A4** in the filter panel to open a preview of the selected tab with the current report filters.
+Shows stock value and movement across the **Summary**, **Details**, **Categorized**, and **Location Details** tabs. Select **As of Date** to start the movement period. **Opening Stock** shows the balance at the end of the previous day. **Purchase** includes received purchases from the selected date onward. Use **Print A4** to preview the selected tab with the current filters.
 
 ### Stock Reorder Report
 

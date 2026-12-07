@@ -1,5 +1,29 @@
 # What's New - User Guide
-**Updated:** 2026-12-02
+**Updated:** 2026-12-04
+
+## Load Stock Transfer Products from Purchase - 2026-12-04
+
+1. Open **Business Settings → Stock Transfer**, enable **Enable Load Products from Purchase**, and save the settings.
+2. Open **Stock Transfers → Add Stock Transfer** and select **Location From** and **Location To**.
+3. Under **Load Products from Purchase**, select a received purchase invoice from the source location and click **Load Products**. The dropdown shows the latest 200 received purchases for that location.
+4. Review the loaded products and quantities, make any needed adjustments, and save the transfer. The initial quantities come from the purchase lines' remaining quantities; normal stock availability checks apply.
+
+## Held History Outstanding Deliveries - 2026-12-04
+
+- In **Held & Delivery History**, a sale invoice number appears in red while its product line still has held stock. This includes lines with pending or partial delivery notes. Hover over a red invoice number to see the remaining quantity.
+
+## Monthly Deliveries Opening Stock - 2026-12-04
+
+- In **Reports → Stock Reports → Monthly Deliveries V/S Stock Closing Report**, select a month and location. **Opening Stock** shows the on-hand balance at the end of the previous month, including invoice-linked returns posted by then.
+## Stock Value Report Opening Balance - 2026-12-04
+
+- Open **Reports → Stock Value Report**, choose **As of Date**, and open **Details**. **Opening Stock** shows the previous day’s closing quantity. The **Purchase** column includes received purchases from the selected date onward.
+## POS Line Subtotals - 2026-12-04
+
+- In the POS cart, **Subtotal** shows each line amount without a currency symbol.
+## Cloud Payments on Workstation Invoices - 2026-12-02
+
+- On the cloud installation, open the contact's **Payments** tab to delete a sale payment entered in the cloud. The action requires permission to delete sale payments.
 
 ## Direct Sale Return Stock - 2026-12-02
 

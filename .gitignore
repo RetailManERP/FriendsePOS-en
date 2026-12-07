@@ -6,6 +6,7 @@
 /storage/*.key
 /storage/
 /vendor
+/docs
 /.idea
 /.vscode
 /.vagrant

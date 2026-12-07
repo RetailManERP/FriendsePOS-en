@@ -207,7 +207,7 @@
 			        </div>
 				</div>
 				<div class="col-md-4 col-md-offset-8">
-			    	<?php if(!empty($pos_settings['amount_rounding_method']) && $pos_settings['amount_rounding_method'] > 0): ?>
+                    <?php if(!empty($pos_settings['amount_rounding_method'])): ?>
 			    	<small id="round_off"><br>(<?php echo app('translator')->get('lang_v1.round_off'); ?>: <span id="round_off_text">0</span>)</small>
 					<br/>
 					<input type="hidden" name="round_off_amount" 

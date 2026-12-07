@@ -795,24 +795,82 @@
                                 <tr>
                                     <th>Name</th>
                                     <th>Location ID</th>
-                                    <th>Landmark</th>
-                                    <th>city</th>
-                                    <th>Zip Code</th>
-                                    <th>State</th>
-                                    <th>Country</th>
+                                    <th>Creation Date</th>
+                                    <th>Status</th>
+                                    <th>Expiry Date</th>
+                                    <th>City / Country</th>
+                                    <th>Action</th>
                                 </tr>
                                 </thead>
                                 
                                 <tbody>
+                                    <?php
+                                        $licenseService = app(\App\Services\LocationLicenseService::class);
+                                    ?>
                                     <?php $__currentLoopData = $business->locations; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $location): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    <?php
+                                        $effStatus = $licenseService->getEffectiveStatus($location);
+                                        $verifiedExpiry = $licenseService->getVerifiedExpiryDate($location);
+                                    ?>
                                     <tr>
                                     <td><?php echo e($location->name, false); ?></td>
                                     <td><?php echo e($location->location_id, false); ?></td>
-                                    <td><?php echo e($location->landmark, false); ?></td>
-                                    <td><?php echo e($location->city, false); ?></td>
-                                    <td><?php echo e($location->zip_code, false); ?></td>
-                                    <td><?php echo e($location->state, false); ?></td>
-                                    <td><?php echo e($location->country, false); ?></td>
+                                    <td><?php echo e($location->created_at ? \Carbon::createFromTimestamp(strtotime($location->created_at))->format(session('business.date_format')) : '-', false); ?></td>
+                                    <td>
+                                        <?php if($effStatus === 'active'): ?>
+                                            <span class="label bg-green">Active</span>
+                                        <?php elseif($effStatus === 'pending_approval'): ?>
+                                            <span class="label bg-yellow">Pending Approval</span>
+                                        <?php elseif($effStatus === 'expired'): ?>
+                                            <span class="label bg-red">Expired</span>
+                                        <?php elseif($effStatus === 'rejected'): ?>
+                                            <span class="label bg-red">Rejected</span>
+                                        <?php elseif($effStatus === 'revoked'): ?>
+                                            <span class="label bg-red"<?php if(!empty($location->activation_rejected_reason)): ?> title="<?php echo e($location->activation_rejected_reason, false); ?>" <?php endif; ?>>Revoked</span>
+                                        <?php else: ?>
+                                            <span class="label bg-aqua">Activation Needed</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><?php echo e($verifiedExpiry ? \Carbon::createFromTimestamp(strtotime($verifiedExpiry))->format(session('business.date_format')) : '-', false); ?></td>
+                                    <td><?php echo e(implode(', ', array_filter([$location->city, $location->state, $location->country])), false); ?></td>
+                                    <td style="white-space: nowrap;">
+                                        <button type="button"
+                                            class="btn btn-xs btn-success approve_location_btn"
+                                            data-location-id="<?php echo e($location->id, false); ?>"
+                                            data-location-name="<?php echo e($location->name, false); ?>"
+                                            data-action-url="<?php echo e(route('superadmin.location.approve', [$location->id]), false); ?>">
+                                            <i class="fa fa-check"></i> <?php echo e($effStatus === 'active' || $effStatus === 'expired' ? 'Renew (+1 Yr)' : 'Approve', false); ?>
+
+                                        </button>
+                                        <?php if(in_array($effStatus, ['activation_needed', 'pending_approval'])): ?>
+                                            <button type="button"
+                                                class="btn btn-xs btn-warning reject_location_btn"
+                                                data-location-name="<?php echo e($location->name, false); ?>"
+                                                data-action-url="<?php echo e(route('superadmin.location.reject', [$location->id]), false); ?>">
+                                                <i class="fa fa-times"></i> Reject
+                                            </button>
+                                        <?php endif; ?>
+                                        <?php if($effStatus === 'active'): ?>
+                                            <button type="button"
+                                                class="btn btn-xs btn-warning revoke_location_btn"
+                                                data-location-name="<?php echo e($location->name, false); ?>"
+                                                data-action-url="<?php echo e(route('superadmin.location.revoke', [$location->id]), false); ?>">
+                                                <i class="fa fa-ban"></i> Revoke
+                                            </button>
+                                        <?php endif; ?>
+                                        <button type="button"
+                                            class="btn btn-xs btn-info btn-modal"
+                                            data-href="<?php echo e(route('superadmin.location.payments', [$location->id]), false); ?>"
+                                            data-container=".view_modal">
+                                            <i class="fa fa-receipt"></i> Payments
+                                        </button>
+                                        <button type="button"
+                                            class="btn btn-xs btn-danger remove_location_btn"
+                                            data-location-name="<?php echo e($location->name, false); ?>"
+                                            data-action-url="<?php echo e(route('superadmin.location.remove', [$location->id]), false); ?>">
+                                            <i class="fa fa-trash"></i> Remove
+                                        </button>
+                                    </td>
                                     </tr>
                                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                                
@@ -950,6 +1008,43 @@
 <?php $__env->stopSection(); ?>
 <?php $__env->startSection('modals'); ?>
 <?php echo $__env->make('superadmin::business.update_password_modal', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+
+<div class="modal fade" id="approve_location_modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form id="approve_location_form" method="POST">
+                <?php echo csrf_field(); ?>
+                <div class="modal-header">
+                    <h4 class="modal-title">Approve / Renew Location: <span id="approve_location_name"></span></h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="loc_pay_amount">Amount *</label>
+                        <input type="number" step="0.01" min="0" name="amount" id="loc_pay_amount" class="form-control" value="<?php echo e($default_location_price ?? 0, false); ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loc_pay_method">Payment Method *</label>
+                        <input type="text" name="payment_method" id="loc_pay_method" class="form-control" placeholder="e.g. Bank Transfer, Cash, JazzCash" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loc_pay_date">Payment Date & Time *</label>
+                        <input type="datetime-local" name="payment_date" id="loc_pay_date" class="form-control" value="<?php echo e(now()->format('Y-m-d\TH:i'), false); ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loc_pay_notes">Notes</label>
+                        <textarea name="notes" id="loc_pay_notes" class="form-control" rows="3" placeholder="Optional reference or notes"></textarea>
+                    </div>
+                    <p class="help-block"><i class="fa fa-lock"></i> Payment details are stored encrypted and +1 year validity will be applied.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success" id="approve_location_submit_btn">Approve (+1 Year)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 <?php $__env->stopSection(); ?>
 <?php $__env->startSection('javascript'); ?>
 <script type="text/javascript">
@@ -1201,6 +1296,132 @@ $(document).on('submit', '#hidden_features_form', function(e) {
         error: function() {
             toastr.error('Something went wrong');
         }
+    });
+});
+
+// Location Approval / Rejection / Removal handlers
+$(document).on('click', '.approve_location_btn', function() {
+    $('#approve_location_form').attr('action', $(this).data('action-url'));
+    $('#approve_location_name').text($(this).data('location-name'));
+    $('#approve_location_modal').modal('show');
+});
+
+$(document).on('submit', '#approve_location_form', function(e) {
+    e.preventDefault();
+    var $btn = $('#approve_location_submit_btn').prop('disabled', true);
+    $.ajax({
+        method: 'POST',
+        url: $(this).attr('action'),
+        data: $(this).serialize(),
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+        success: function(result) {
+            if (result.success) {
+                $('#approve_location_modal').modal('hide');
+                toastr.success(result.msg);
+                setTimeout(function() { location.reload(); }, 600);
+            } else {
+                toastr.error(result.msg || 'Failed to approve location.');
+                $btn.prop('disabled', false);
+            }
+        },
+        error: function(xhr) {
+            var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Something went wrong';
+            toastr.error(msg);
+            $btn.prop('disabled', false);
+        }
+    });
+});
+
+$(document).on('click', '.reject_location_btn', function() {
+    var url = $(this).data('action-url');
+    var name = $(this).data('location-name');
+    swal({
+        title: 'Reject location "' + name + '"?',
+        content: {
+            element: 'input',
+            attributes: { placeholder: 'Optional rejection reason', type: 'text' }
+        },
+        buttons: true,
+        dangerMode: true,
+    }).then(function(reason) {
+        if (reason === null) return;
+        $.ajax({
+            method: 'POST',
+            url: url,
+            data: { reason: reason },
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function(result) {
+                if (result.success) {
+                    toastr.success(result.msg);
+                    setTimeout(function() { location.reload(); }, 600);
+                } else {
+                    toastr.error(result.msg || 'Error');
+                }
+            },
+            error: function() { toastr.error('Something went wrong'); }
+        });
+    });
+});
+
+$(document).on('click', '.revoke_location_btn', function() {
+    var url = $(this).data('action-url');
+    var name = $(this).data('location-name');
+    swal({
+        title: 'Revoke license for "' + name + '"?',
+        content: {
+            element: 'input',
+            attributes: { placeholder: 'Optional revocation reason', type: 'text' }
+        },
+        buttons: true,
+        dangerMode: true,
+    }).then(function(reason) {
+        if (reason === null) return;
+        $.ajax({
+            method: 'POST',
+            url: url,
+            data: { reason: reason },
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function(result) {
+                if (result.success) {
+                    toastr.success(result.msg);
+                    setTimeout(function() { location.reload(); }, 600);
+                } else {
+                    toastr.error(result.msg || 'Error');
+                }
+            },
+            error: function() { toastr.error('Something went wrong'); }
+        });
+    });
+});
+
+$(document).on('click', '.remove_location_btn', function() {
+    var url = $(this).data('action-url');
+    var name = $(this).data('location-name');
+    swal({
+        title: LANG.sure,
+        text: 'Remove location "' + name + '"? Only unused locations without transactions or stock can be removed.',
+        icon: 'warning',
+        buttons: true,
+        dangerMode: true,
+    }).then(function(willDelete) {
+        if (!willDelete) return;
+        $.ajax({
+            method: 'DELETE',
+            url: url,
+            headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+            success: function(result) {
+                if (result.success) {
+                    toastr.success(result.msg);
+                    setTimeout(function() { location.reload(); }, 600);
+                } else {
+                    toastr.error(result.msg || 'Cannot remove location.');
+                }
+            },
+            error: function(xhr) {
+                var msg = (xhr.responseJSON && xhr.responseJSON.msg) ? xhr.responseJSON.msg : 'Cannot remove location.';
+                toastr.error(msg);
+            }
+        });
     });
 });
 

@@ -1,5 +1,29 @@
 ## Version 9.00.7
 
+### 4 December 2026 - Load Stock Transfer Products from Purchase
+
+- Enable **Load Products from Purchase** in **Business Settings → Stock Transfer** to load products from a received purchase invoice into a new stock transfer. The invoice list follows **Location From**, and the loaded quantities reflect the purchase lines' remaining quantities. The list shows the latest 200 received purchases for that location.
+
+### 4 December 2026 - Held History Outstanding Deliveries
+
+- In **Held & Delivery History**, a sale invoice number appears in red while its product line still has held stock. This includes lines with pending or partial delivery notes. Hover over a red invoice number to see the remaining quantity.
+
+### 4 December 2026 - Monthly Deliveries Opening Stock
+
+- **Opening Stock** in the Monthly Deliveries V/S Stock Closing Report carries forward the previous month’s closing on-hand balance. Invoice-linked returns count on the return date in the monthly stock calculation.
+
+### 4 December 2026 - Stock Value Report Opening Balance
+
+- **As of Date** starts the movement period. **Opening Stock** and its value are based on the balance at the end of the previous day. Purchases and other movements on the selected date appear in their movement columns.
+
+### 4 December 2026 - POS Line Subtotals
+
+- The POS product table shows line subtotals as amounts without a currency symbol.
+
+### 2 December 2026 - Delete Cloud Payments on Workstation Invoices
+
+- On the cloud installation, the contact Payments tab shows **Delete** for cloud-entered sale payments when the user has permission, including payments on workstation invoices.
+
 ### 2 December 2026 - Direct Sale Return Stock
 
 - Direct sale returns update available stock as soon as they are saved. Editing the returned quantity updates stock by the difference. The Stock Quantity Report counts each variation's stock once per location.

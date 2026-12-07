@@ -25,7 +25,7 @@ The POS screen is designed for fast, face-to-face sales — like at a shop count
 2. The POS screen opens with:
    - A **Search Bar** at the top to find products
    - **Product Suggestions** on the right (if enabled)
-   - A **Cart** on the left showing added items
+   - A **Cart** on the left showing added items. The **Subtotal** column shows each line amount without a currency symbol.
 
 3. **Add products** to the cart:
    - Type the product name in the search bar and click the result, OR
