@@ -11,6 +11,23 @@
     #superadmin_business_table_wrapper .dataTables_scrollBody {
         overflow-x: auto !important;
     }
+    .superadmin-business-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        inline-size: 18rem;
+    }
+    .superadmin-business-actions > .btn {
+        max-inline-size: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .superadmin-business-actions > .link_confirmation {
+        grid-area: 2 / 2;
+    }
+    .superadmin-business-actions > .delete_business_confirmation {
+        grid-area: 3 / 1;
+    }
     .box-body > .table-responsive {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;

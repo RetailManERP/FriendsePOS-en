@@ -110,6 +110,14 @@ Connect your POS to your online store:
 - **Stock Sync** — Keep online and offline stock levels in sync
 - **Category & Attribute Mapping** — Map POS categories to WooCommerce categories
 
+In **WooCommerce → API Settings**, use **Business Locations Sync Quantity** to choose which POS stock is sent to the website. Select **All Locations** for the combined stock. Use **Business Locations Sync Orders** to choose where new orders are recorded. **Use quantity sync location** follows the stock location setting and uses the first active location when stock is set to **All Locations**. Previously imported orders stay at their original location.
+
+Use **Update** in the main footer to save changes from any WooCommerce settings tab.
+
+If the WooCommerce dashboard shows **Connection failed**, you can still review local totals and recent activity. Check **API Settings** and reload the dashboard to load the store's tax rates before saving tax mappings.
+
+Open **WooCommerce → Sync Log** to inspect a failed order sync. The last successful sync date stays in place until a run completes. An administrator can recover missing orders with `php artisan pos:WooCommerceSyncOrder <business_id> --from=YYYY-MM-DD`. The date follows the business timezone, and recovery skips orders already linked to a sale or draft.
+
 📸 *[Screenshot: E-Commerce sync settings showing WooCommerce connection]*
 
 ---

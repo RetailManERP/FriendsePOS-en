@@ -117,6 +117,8 @@ A list of every sale with:
 - Invoice number, date, customer, total, payment status
 - Filter by date, customer, payment status, or location
 
+On the **Summary** tab, **Payment Cash** shows the cash method name when cash was used. **Payment Method** lists any other methods used. Both columns use the names saved in the invoice's business location under **Payment Options**. The Summary print and export include both columns.
+
 ### Product Sell Report
 
 See which products are selling and how much:

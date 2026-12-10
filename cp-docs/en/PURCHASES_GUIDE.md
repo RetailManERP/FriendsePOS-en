@@ -29,6 +29,8 @@ Purchases track everything you buy from your suppliers. When you record a purcha
      - **Ordered** — Placed with the supplier, awaiting delivery
    - **Business Location** — Where the stock will be stored
 
+**Supplier Due** appears below the supplier field when there is an outstanding balance. It reflects opening balance payment reversals recorded in the supplier ledger.
+
 ### Add Products
 3. In the **Search Products** bar, type the product name or scan a barcode.
 4. The product will appear in the table below. Fill in:

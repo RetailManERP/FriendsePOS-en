@@ -131,6 +131,15 @@ The **Ledger** shows a contact's complete transaction history — every purchase
 
 You can also open the ledger directly from the top navigation. Click **Contact Ledger** beside **Payment to Supplier**, search by name or mobile, and select a customer, supplier, or barterer. The search follows your contact permissions.
 
+### Save Ledger Column Preferences
+
+1. Open **User Profile → Indexes Column Visibility → Contact Ledger**.
+2. Select **Format 1** through **Format 6** and tick the columns you want to hide in that format. Each format has its own selections.
+3. Click **Update**. The selections apply to your user account across contacts whenever you open that format. Refresh any ledger pages you already have open to load the new selections.
+4. To make a column available in the Ledger tab again, clear its checkbox in your profile and click **Update**. The ledger's **Column visibility** menu controls the columns available for that view. The table keeps one column visible if the combined selections would hide them all.
+
+If a saved ledger link shows **404 Not Found**, search for the contact in the current business and open **Ledger** from its contact record.
+
 On the cloud installation, open the contact's **Payments** tab to delete a sale payment entered in the cloud, including one applied to a workstation invoice. You need permission to delete sale payments. The cloud installation protects workstation-entered sale payments from deletion.
 
 > 💡 **Tip:** Use the date filter to see transactions for a specific time period.

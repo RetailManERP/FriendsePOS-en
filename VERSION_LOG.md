@@ -1,5 +1,78 @@
 # Version Log
 
+## 10 December 2026 - Kitchen Display Table Groups
+
+- Added **Show Table Orders as Group** under **Business Settings → Kitchen Display**. The Kitchen Display shows one card per table, with the table name above individual order numbers and actions.
+- Grouped cards show customer names below the business location and the transaction date and time beside each order number.
+
+## 10 December 2026 - WooCommerce Orders in POS
+
+- Added an optional **WooCommerce Orders** tab to POS **Transactions** for businesses with WooCommerce in their subscription package or encoded license. Enable it per user in **User Settings → POS**.
+
+## 10 December 2026 - WooCommerce Sync Locations
+
+- WooCommerce API Settings now lets businesses choose one location for stock quantities and a separate location for new orders.
+- The WooCommerce API Settings **Update** button is in the main application footer.
+
+## 10 December 2026 - WooCommerce Order Sync Recovery
+
+- Order sync fetches one page at a time and shows API failures in the Sync Log. A failed run keeps the last successful sync date.
+- The order recovery command imports missing WooCommerce orders from a selected date and skips order IDs already linked to POS sales or drafts.
+
+## 10 December 2026 - WooCommerce Dashboard Timeout
+
+- The WooCommerce dashboard keeps local totals and recent activity visible when the store does not respond to the tax-rate lookup. Tax mapping can be saved once the rates load.
+
+## 9 December 2026 - POS Quick Menu Product Image Preview
+
+- The POS Quick Menu button editor previews the product image when you select a product or open an existing product button for editing.
+- **Use Product Image** controls whether the product image appears on the button. Turning it off keeps any separately uploaded button image.
+- Hovering over an image in the Quick Menu Add or Edit dialog, or over a product button with an image, opens the same enlarged preview as the Products List.
+- Product buttons show a wide image above the name and any displayed price. Long names wrap, and buttons in the same row stay aligned.
+
+## 9 December 2026 - Business Location PDF Preview
+
+- Clicking a PDF in a business location's **Documents & Note** dialog opens the browser's PDF viewer in a new tab.
+- The document uploader reports a failure when an upload is empty or cannot be stored in full.
+
+## 9 December 2026 - Included AI Assistance
+
+- **AI Assistance** is included for authorized users without a Superadmin package selection. Installations with an encoded license use that license's AI Assistance entitlement.
+
+## 9 December 2026 - Product RRP Price
+
+- Fixed the **RRP Price** field for 3rd Schedule sales so decimal prices display after saving and reopening a product.
+- **RRP Price** displays the number of decimal places set in **Business Settings → Currency decimal**.
+
+## 9 December 2026 - Sale Invoices Cash Payments
+
+- Added **Payment Cash** before **Payment Method** in the Sale Invoices Report Summary. Both columns show payment method names from the invoice location's **Payment Options**.
+
+## 9 December 2026 - Superadmin Business Actions
+
+- On **Superadmin → All Businesses**, the **Action** column pairs **Manage** with **Add Subscription** and **Login** with **Activate** or **Deactivate**. **Delete** has a row of its own when available.
+
+## 9 December 2026 - Expense Category Totals
+
+- Added **Total Amount** before **Action** on the Expense Categories page. It shows the current month's expenses less refunds for each category and subcategory.
+
+## 8 December 2026 - Ledger Print Heading
+
+- Contact ledger print headings show **Ledger** without the format name. The selected format remains in the report details.
+
+## 8 December 2026 - Contact Ledger Column Visibility
+
+- Added per-user column visibility for Contact Ledger Formats 1–6 under **User Profile → Indexes Column Visibility → Contact Ledger**. Each format has its own saved selections.
+- Fixed a page-loading error when the Ledger tab reads saved column preferences. Links to missing contacts now return a 404.
+
+## 7 December 2026 - Classic Invoice Printing
+
+- Added optional header and footer page numbering for Classic invoice designs. Classic V8 displays product notes beside product names and includes multi-page layout and border adjustments. Verify multi-page print placement in print preview.
+
+## 7 December 2026 - Supplier Due on Add Purchase
+
+- **Supplier Due** on Add Purchase now uses the same sign as the supplier ledger for opening balance payment reversals.
+
 ## 4 December 2026 - Held History Outstanding Deliveries
 
 - In **Held & Delivery History**, a sale invoice number appears in red while its product line still has held stock. This includes lines with pending or partial delivery notes. Hover over a red invoice number to see the remaining quantity.

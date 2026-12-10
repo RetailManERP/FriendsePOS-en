@@ -126,6 +126,8 @@ The business list shows all registered businesses in a searchable, sortable Data
 
 📸 *[Screenshot: Business listing table with search and filters]*
 
+The **Action** column places **Manage** next to **Add Subscription**. On the next row, **Login** sits next to **Activate** or **Deactivate**. **Delete** appears below them when available.
+
 ### Filtering & Search
 
 - Use the **search bar** at the top to find businesses by name, owner, or email.

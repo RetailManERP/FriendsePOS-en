@@ -49,6 +49,8 @@ Products are at the heart of your business — they're the items you buy, stock,
 
 📸 *[Screenshot: The pricing section showing purchase price, selling price, and tax settings]*
 
+For 3rd Schedule sales, enter the product's **RRP Price** in the FBR Digital Invoicing section. Enter the price without thousands separators. The field accepts up to four decimal places and displays saved prices using **Currency decimal** in Business Settings.
+
 > 💡 **Tip:** The system automatically calculates your profit margin when you enter both prices.
 
 ### Selling Price Groups

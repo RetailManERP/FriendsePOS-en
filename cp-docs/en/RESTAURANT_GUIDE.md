@@ -84,6 +84,12 @@ The kitchen display shows chefs what to prepare, in real time.
 
 📸 *[Screenshot: The Kitchen Display showing pending order cards]*
 
+### Group pending orders by table
+
+1. In **Business Settings**, select the outlet under **Location-based Settings**.
+2. On **Kitchen Display**, turn on **Show Table Orders as Group** and save. The option is off by default.
+3. Open **Kitchen**. Each card shows the table, business location, and customer names at the top. Each pending order shows its number and transaction date and time. Use **View Order** or **Mark as cooked** on the order's row. Takeaway orders keep their individual cards.
+
 ### How to Mark an Order as Ready
 
 1. On the Kitchen Display, find the order card.
@@ -232,6 +238,14 @@ The Quick Menu displays your most popular items as easy-to-tap buttons on the PO
 2. Add items by selecting products from your catalogue.
 3. Arrange them in the order you want them to appear.
 4. Items will appear as buttons on the POS screen for quick selection.
+
+When adding a product button on the POS screen, search for and select the product to see its image preview. For an existing button, the assigned product image appears as soon as you open **Edit Item**. If the button has a different saved image, the editor shows it alongside the product preview. Check **Use Product Image** to use the product image on the button.
+
+To hide the product image on the button, clear **Use Product Image** and save. The button shows its separately uploaded image if it has one. Otherwise, it displays the product name and any configured price. The editor still shows the product preview.
+
+Hover over an image in the Add or Edit dialog to see it at a larger size. You can also hover over any product button that displays an image. Press **Esc** to dismiss the preview.
+
+On the button, the image spans the area above the product name. Longer names wrap, and any configured price appears below the name. Hover to see the full image.
 
 📸 *[Screenshot: The Quick Menu setup page]*
 

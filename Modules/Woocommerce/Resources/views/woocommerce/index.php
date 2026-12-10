@@ -280,7 +280,7 @@
                                     <?php $__currentLoopData = $tax_rates; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $tax_rate): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                     <tr>
                                         <td class="fw-semibold"><?php echo e($tax_rate->name, false); ?></td>
-                                        <td><?php echo Form::select('taxes[' . $tax_rate->id . ']', $woocommerce_tax_rates, $tax_rate->woocommerce_tax_rate_id, ['class' => 'form-control form-control-sm select2', 'style' => 'max-width:300px']); ?></td>
+                                        <td><?php echo Form::select('taxes[' . $tax_rate->id . ']', $woocommerce_tax_rates, $tax_rate->woocommerce_tax_rate_id, ['class' => 'form-control form-control-sm select2', 'style' => 'max-width:300px', 'disabled' => !$tax_rates_available]); ?></td>
                                     </tr>
                                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                                 <?php endif; ?>
@@ -288,7 +288,7 @@
                         </table>
                     </div>
                     <div class="text-end mt-3">
-                        <button type="submit" class="btn woo-sync-btn wsb-primary" style="width:auto; padding:8px 24px;">
+                        <button type="submit" class="btn woo-sync-btn wsb-primary" style="width:auto; padding:8px 24px;" <?php if(!$tax_rates_available): echo 'disabled'; endif; ?>>
                             <i class="fas fa-save"></i> <?php echo app('translator')->get('messages.save'); ?>
                         </button>
                     </div>

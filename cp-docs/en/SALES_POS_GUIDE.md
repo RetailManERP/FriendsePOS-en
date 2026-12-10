@@ -100,6 +100,12 @@ If a customer needs to step away:
 
 The details modal shows the invoice, customer, products, totals, and payment status. Use its print buttons when you need a final invoice or packing slip.
 
+### View WooCommerce orders from the POS screen
+
+1. Open the cashier's **User Settings → POS**, tick **Show WooCommerce Orders Tab**, and save. The checkbox is off by default.
+2. Open **Transactions → WooCommerce Orders** on the POS screen. The tab is available when the business's subscription package or encoded license includes WooCommerce.
+3. Select an order to view its details, or click **Next** to browse older orders. The list shows synced orders at the current POS location according to the cashier's sales and draft permissions.
+
 ---
 
 ### How to Open and Close the Cash Register

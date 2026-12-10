@@ -3553,6 +3553,33 @@ html.dark-theme body.lockscreen > .wrapper {
   z-index: 12100 !important;
 }
 
+.image-hover-preview {
+  position: fixed;
+  z-index: 1080;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #dce2e8;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+body.modal-open > .image-hover-preview {
+  z-index: 12030;
+}
+
+.image-hover-preview img {
+  display: block;
+  width: 320px;
+  height: 320px;
+  max-width: calc(100vw - 44px);
+  max-height: calc(100vh - 44px);
+  object-fit: contain;
+}
+
+@media print {
+  .image-hover-preview { display: none; }
+}
+
 /* The POS numpad can be opened from a SweetAlert cash skim prompt. */
 #numpad_modal,
 #numpad_modal.show {
@@ -3797,6 +3824,36 @@ html.dark-theme body.lockscreen > .wrapper {
   gap: 0px;
   height: 100px;
   max-height: 200px;
+}
+
+.quick_menu .tab-content .qm-item-box.product_box_menu_item:not(.qm-item-text-only) {
+  height: auto !important;
+  min-height: 70px;
+  max-height: none;
+  padding: 4px !important;
+  align-content: center;
+  row-gap: 2px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.quick_menu .qm-items-grid:has(> .product_box_menu_item > .qm-item-image) > .qm-item-box {
+  height: auto !important;
+  min-height: 70px;
+  max-height: none;
+}
+
+.quick_menu .product_box_menu_item > .qm-item-image {
+  flex: 0 0 100%;
+  height: clamp(44px, 5vw, 56px);
+}
+
+.quick_menu .product_box_menu_item > .qm-item-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* .swal-overlay z-index is set in the modal z-index system block above */

@@ -12,6 +12,9 @@
 			<?php elseif($details->error_type == 'order_customer_empty'): ?>
 				<?php echo __('woocommerce::lang.order_customer_empty', ['order_number' => $details->order_number]); ?>
 
+			<?php elseif($details->error_type == 'order_sync_failed'): ?>
+				<?php echo e($details->msg, false); ?>
+
 			<?php endif; ?>
 		</li>
 		<?php endif; ?>

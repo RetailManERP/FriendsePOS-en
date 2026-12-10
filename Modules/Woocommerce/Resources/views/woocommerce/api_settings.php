@@ -10,7 +10,7 @@
 
 <!-- Main content -->
 <section class="content">
-    <?php echo Form::open(['action' => '\Modules\Woocommerce\Http\Controllers\WoocommerceController@updateSettings', 'method' => 'post']); ?>
+    <?php echo Form::open(['action' => '\Modules\Woocommerce\Http\Controllers\WoocommerceController@updateSettings', 'method' => 'post', 'id' => 'woocommerce_api_settings_form']); ?>
 
     <div class="row">
         <div class="col-12">
@@ -40,13 +40,8 @@
             <!--  </pos-tab-container> -->
         </div>
     </div>
-    <div class="row">
-        <div class="col-12">
-            <div class="form-group float-end">
-            <?php echo e(Form::submit('update', ['class'=>"btn btn-danger"]), false); ?>
-
-            </div>
-        </div>
+    <div id="woocommerce-settings-footer-actions-template" class="d-none">
+        <button type="submit" form="woocommerce_api_settings_form" class="btn btn-danger"><?php echo app('translator')->get('messages.update'); ?></button>
     </div>
     <?php echo Form::close(); ?>
 

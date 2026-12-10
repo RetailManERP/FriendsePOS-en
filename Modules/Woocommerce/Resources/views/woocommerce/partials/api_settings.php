@@ -26,18 +26,44 @@
         <div class="clearfix"></div>
         <div class="col-xs-4">
             <div class="form-group">
-                <?php echo Form::label('location_id',  __('business.business_locations') . ':'); ?> <?php
+                <?php echo Form::label('location_id', __('woocommerce::lang.quantity_sync_location')); ?> <?php
                 if(session('business.enable_tooltip')){
                     echo '<i class="fa fa-info-circle text-info hover-q no-print"
                     aria-hidden="true"
                     data-bs-toggle="tooltip"
                     data-bs-placement="bottom"
                     data-bs-html="true"
-                    title="' . __('woocommerce::lang.location_dropdown_help') . '"></i>';
+                    title="' . __('woocommerce::lang.quantity_sync_location_help') . '"></i>';
                 }
             ?>
-                <?php echo Form::select('location_id', $locations, $default_settings['location_id'], ['class' => 'form-control']); ?>
+                <?php echo Form::select('location_id', $locations, $default_settings['location_id'] ?? null, ['class' => 'form-control']); ?>
 
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <div class="form-group">
+                <?php echo Form::label('order_location_id', __('woocommerce::lang.order_sync_location')); ?> <?php
+                if(session('business.enable_tooltip')){
+                    echo '<i class="fa fa-info-circle text-info hover-q no-print"
+                    aria-hidden="true"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="bottom"
+                    data-bs-html="true"
+                    title="' . __('woocommerce::lang.order_sync_location_help') . '"></i>';
+                }
+            ?>
+                <?php echo Form::select('order_location_id', $order_locations, $default_settings['order_location_id'] ?? null, ['class' => 'form-control', 'placeholder' => __('woocommerce::lang.use_quantity_sync_location')]); ?>
+
+                <?php $__errorArgs = ['order_location_id'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                    <span class="text-danger"><?php echo e($message, false); ?></span>
+                <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
             </div>
         </div>
         <div class="col-xs-4">

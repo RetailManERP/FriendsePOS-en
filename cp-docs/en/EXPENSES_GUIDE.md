@@ -59,6 +59,8 @@ Every business has costs beyond buying stock — rent, utilities, salaries, tran
 
 Organise your expenses into categories to make tracking and reporting easier.
 
+The **Total Amount** column shows the current month's expenses less refunds. A parent category includes its subcategories, and each subcategory row shows its own total. **Remaining** is the budget minus **Total Amount**.
+
 ### How to Create an Expense Category
 
 1. Go to **Expenses → Expense Categories**.

@@ -57,6 +57,7 @@ return [
     'placed_at' => 'Placed at',
     'order_status' => 'Order status',
     'order_details' => 'Order details',
+    'view_order' => 'View Order',
     'refresh' => 'Refresh',
     'no_orders_found' => 'No orders found',
     'no_of_guests' => 'No of Guests',

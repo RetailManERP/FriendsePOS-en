@@ -251,6 +251,7 @@ return array (
   'total_cash_outflows' => 'کل نقد اخراجات',
   'net_cash_flows' => 'خالص نقد روانی',
   'payment_method' => 'ادائیگی کا طریقہ',
+  'payment_cash' => 'نقد ادائیگی',
   'card_no' => 'کارڈ نمبر',
   'card_holder_name' => 'کارڈ ہولڈر کا نام',
   'card_transaction_no' => 'کارڈ لین دین نمبر',

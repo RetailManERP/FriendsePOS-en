@@ -1,5 +1,32 @@
 # What's New - User Guide
-**Updated:** 2026-12-04
+**Updated:** 2026-12-09
+
+## Sale Invoices Cash Payments - 2026-12-09
+
+- On the **Sale Invoices Report → Summary** tab, **Payment Cash** shows the location's cash label, and **Payment Method** lists the labels for its other methods. Edit the labels in the business location's **Payment Options**.
+
+## Expense Category Totals - 2026-12-09
+
+- Open **Expenses → Expense Categories** to see the current month's net expenses for each category and subcategory in **Total Amount**.
+
+## Ledger Print Heading - 2026-12-08
+
+- When printing a contact ledger, the heading reads **Ledger**. The selected ledger format remains listed in the report details below the heading.
+
+## Contact Ledger Column Visibility - 2026-12-08
+
+- Go to **User Profile → Indexes Column Visibility → Contact Ledger**, select a format, tick the columns to hide, and click **Update**. Your choices apply whenever you open that format on a contact's Ledger tab.
+
+## Classic Invoice Printing - 2026-12-07
+
+1. Open **Invoice Settings → Invoice Layouts**, then create or edit a Classic layout.
+2. Under **Layout Header to be shown**, select **Show Page Numbering** to print the page number at the top. Use the separate **Show Page Numbering** option in the footer section to print it at the bottom. Both options are off by default and can be used independently.
+3. Save the layout and open an invoice in print preview. Disable the browser's **Headers and footers** option if you do not want the browser to print the URL. Page numbering depends on browser print support.
+4. Classic V8 places a product note after its product name, separated by a dash. Its multi-page layout has been adjusted for repeated branding and last-page totals and footer text; check the preview for your paper size and margins before printing.
+
+## Supplier Due on Add Purchase - 2026-12-07
+
+- Select a supplier in **Purchases → Add Purchase** to see **Supplier Due**. Opening balance payment reversals are reflected in this amount as they are in the supplier ledger.
 
 ## Load Stock Transfer Products from Purchase - 2026-12-04
 

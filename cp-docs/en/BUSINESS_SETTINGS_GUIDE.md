@@ -356,6 +356,8 @@ For example:
 
 Go to **Settings → Business Locations** to manage your physical locations (shops, warehouses, etc.).
 
+In a location's **Documents & Note** tab, open the document and click its PDF filename to preview the attachment in a new browser tab.
+
 ### Invoice Settings
 
 Go to **Settings → Invoice Settings** to configure invoice numbering schemes and layouts.
@@ -369,6 +371,10 @@ Go to **Settings → Barcode Settings** to configure how barcode labels are prin
 ### Tax Rates
 
 Go to **Settings → Tax Rates** to create and manage tax rates.
+
+### AI Assistance (OpenAI)
+
+AI Assistance is included and requires no selection in **Superadmin → Subscription Packages**. Business administrators and users with Business Settings access can open **Settings → AI Assistance (OpenAI)** to configure their business's OpenAI account. On installations with an encoded license, the license must include AI Assistance.
 
 ### Receipt Printers
 
