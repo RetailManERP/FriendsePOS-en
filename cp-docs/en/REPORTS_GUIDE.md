@@ -97,7 +97,9 @@ Shows your overall business performance — are you making money or losing it?
 - Ledger Discount 2 and Ledger Discount 3 totals appear separately for suppliers and customers when enabled, or when the report-period amount is greater than zero, using the labels configured in Contact settings.
 - Total Sell Round Off appears when Amount Rounding Method is enabled, or when the report-period round-off amount is nonzero.
 
-Product-level profit uses the tax-exclusive selling value minus the product's configured **Default Purchase Price (Exc. tax)** across Product Sell Report tabs, the Profit & Loss **Profit by** section, and Product Stock History. Tax is reported separately and is not included in product profit.
+For sales linked to purchase lines, **Profit & Loss**, **Product Stock History** and **Stock Performance** use the selling amount before item tax minus the linked purchase cost before item tax, including applicable ledger discounts. If you checked **Is Tax Inclusive?** on the purchase, the report removes the included tax once. The **Product Sell Report** uses the configured **Default Purchase Price (Exc. tax)**, so its profit can differ when that price differs from the purchase cost.
+
+For example, a purchase of 118 including 18 tax costs 100 before tax. A sale of 141.60 including 21.60 tax earns 120 before tax. Gross profit is **20** whether you entered the purchase as 100 plus tax or 118 including tax.
 
 📸 *[Screenshot: The Profit & Loss report showing totals and net profit]*
 

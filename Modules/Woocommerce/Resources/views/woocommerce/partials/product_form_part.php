@@ -33,7 +33,7 @@
 		?>
 		<?php echo Form::label('woocommerce_product_status', __('woocommerce::lang.product_status') . ':'); ?>
 
-		<?php echo Form::select('woocommerce_product_status', ['publish' => 'Publish', 'draft' => 'Draft', 'pending' => 'Pending'], $product_status, ['class' => 'form-control select2']); ?>
+		<?php echo Form::select('woocommerce_product_status', ['publish' => 'Publish', 'draft' => __('sale.draft'), 'pending' => 'Pending'], $product_status, ['class' => 'form-control select2']); ?>
 
 	</div>
 </div>

@@ -19,9 +19,25 @@ Sales are how your business earns money. {application_name} gives you two ways t
 
 The POS screen is designed for fast, face-to-face sales — like at a shop counter or restaurant.
 
+### Save a sale for later
+
+On the Big Buttons screen, tap **Draft** beside **Sales** in the bottom bar. With items in the cart, this saves the sale for later. With an empty cart, it opens recent transactions so you can select a saved draft if your role allows it.
+
+To change the name, select your location in **Business Settings → POS**. Enter a **Draft Custom Label** beside **Disable Draft**, then save. Leave the field blank to restore **Draft**. The new wording appears on buttons, lists, reports and default print headings. Custom invoice headings keep their own text.
+
+### Keep the customer display on a second monitor
+
+1. In Windows Display settings, select **Extend these displays**.
+2. Turn on **Business Settings → POS → Enable Customer Display** and open the POS. Allow pop-ups for the site.
+3. If the customer window shows **Enable automatic placement**, click it and allow Chrome to manage windows.
+4. Drag the customer window to its preferred position on the second monitor. Open the POS again in the same browser profile to reuse that position.
+
+Each till saves the position locally for this business. Drag the window again to change it. Width and height still follow the POS settings. If the second monitor is disconnected, reconnect it and reopen the POS to use the saved position again.
+
 ### How to Make a POS Sale
 
 1. Go to **POS Sale → POS Sale** from the left sidebar.
+   If **Force Enter Customer on Each Sale** is enabled, type part of the customer's name, business name or phone number in **Select Customer**. Tap the correct match or use the arrow keys and Enter. A unique customer ID selects the customer automatically. This also applies to **Big Buttons**.
 2. The POS screen opens with:
    - A **Search Bar** at the top to find products
    - **Product Suggestions** on the right (if enabled)
@@ -31,6 +47,8 @@ The POS screen is designed for fast, face-to-face sales — like at a shop count
    - Type the product name in the search bar and click the result, OR
    - Scan a barcode with your scanner, OR
    - Click a product from the suggestion grid
+
+   If a scanned barcode has no match, the POS pauses scanning. Click **OK** to resume. Check the cart and rescan any items that were waiting behind the missing barcode or scanned during the warning.
 
 4. **Adjust quantities**: Click the quantity number to change it, or use the + / − buttons.
 
@@ -48,10 +66,16 @@ The POS screen is designed for fast, face-to-face sales — like at a shop count
 
 8. Click **Finalise** to complete the sale.
 
+   If a required **Agent 1** or **Agent 2** field shows a warning, select the agent in each highlighted dropdown. Your business may use different labels for these fields. The warning clears when you make a selection. Press the payment button again to finish the same sale without refreshing the page.
+
+   **Invoice Tax** applies to the bill separately from tax on each product. If the POS says the invoice tax is unavailable, review the selected rate or ask a manager to check the location’s default sales tax. Confirm the total before retrying. If invoice tax is hidden and the removed default charged zero, checkout keeps the product taxes and saves without an extra invoice tax.
+
 9. The **Receipt** appears:
    - Click **Print** to print the receipt
    - Click **Email** to send it to the customer
    - Click **New Sale** to start the next transaction
+
+For automatic receipts, open **Settings → Hardware Setup** on the cashier’s PC. Select the sale location and **This terminal**, choose the **Receipt printer**, then click **Save hardware setup** and reload the POS. Choose **Browser based** to use the print dialog. If a receipt fails to print after a successful sale, find the invoice in **Sales List** and choose **Actions → Print Invoice**. Do not submit the sale again.
 
 For **Dojo Pay**, wait for **Payment Received**, then choose **Yes** or **No** at the receipt prompt. The sale clears and the right-side POS buttons become available for the next sale.
 
@@ -60,6 +84,12 @@ For **Dojo Pay**, wait for **Payment Received**, then choose **Yes** or **No** a
 📸 *[Screenshot: The payment popup showing amount received, change due, and payment method]*
 
 ---
+
+### Check profit before checkout
+
+If **Show Total Profit** is enabled for your user, open the right-side **POS Menu**. **Total Profit** estimates gross profit after line discounts and before bill-level discounts. It excludes item tax and counts the cost of free units.
+
+The estimate uses the latest received cost at the selected location, falling back to the variation's default purchase cost. A dash means a row has no cost available. The final report may differ if checkout allocates stock from a different purchase batch.
 
 ### POS Keyboard Shortcuts
 
@@ -153,6 +183,14 @@ The direct sale form gives you more control for invoices, shipments, and detaile
 The same **Customer Group** filter is available when editing a sale. It only filters customer search results; it does not change the selected customer's group.
 
 When you change the Business Location before adding products, the sale form updates its default selling price group to match that location. If the location has no default group, product default prices are used unless you select another group.
+
+### Copy an invoice
+
+1. Open the **Sales List** and choose **Actions → Copy Invoice** on a finalized sale.
+2. Review the prefilled customer, location, product quantities, prices, discounts, taxes and shipping details. Edit any values for the new sale.
+3. Check the new sale date, enter any payment for this sale, and select **Save** or **Save and Print**.
+
+Add Sale starts with its usual date and a zero payment amount. The invoice number is assigned when you save. Select current lots or serial numbers where required, and add attachments for the new sale as needed. **Save** returns to the Sales List. **Save and Print** opens the new invoice for printing.
 
 ### Update selected invoices
 
@@ -263,6 +301,14 @@ A quotation is a price estimate you give to a customer before they decide to buy
 1. Go to **Sale → Add Quotation**.
 2. Fill out the form just like a sale, but the status will be "Quotation".
 3. Click **Save**.
+
+### Copy a Quotation
+
+1. From the **Quotations List**, choose **Actions → Copy Quotation**.
+2. Review the prefilled **Add Quotation** form and change the customer, products, quantities, or other details as needed.
+3. Select **Save** or **Save and Print** to create a separate quotation with its own number.
+
+Opening the form leaves the Quotations List as it was. The copy starts with the usual new-quotation date. Attach files for the new quotation if needed.
 
 ### How to Convert a Quotation to a Sale
 

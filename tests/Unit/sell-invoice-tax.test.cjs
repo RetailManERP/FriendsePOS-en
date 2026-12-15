@@ -90,3 +90,52 @@ test('Fixed tax and no tax retain their normal calculation', () => {
     }), { tax: 50, total: 156990 });
     assert.deepEqual(calculateSaleTotal({ taxId: '' }), { tax: 0, total: 156940 });
 });
+
+test('Direct sale preserves fractional unit GST when visible amounts use whole rupees', () => {
+    for (const decimal of ['.', ',']) {
+        for (const [price, qty, tax, lineTax] of [
+            [100, 1, 18, 18],
+            [1725, 1286, 310.5, 399303],
+            [1725, 1404, 310.5, 435942],
+            [960, 1, 172.8, 172.8],
+        ]) {
+            const fields = { 'input.item_tax_type': 'exclusive', 'input.pos_quantity': qty };
+            const row = {
+                find(key) {
+                    return {
+                        find: () => ({ data: name => ({ rate: 18, type: 'percentage' })[name] }),
+                        val(value) {
+                            if (value === undefined) return fields[key];
+                            fields[key] = value;
+                        },
+                        text(value) { fields[key] = value; },
+                        data() {},
+                    };
+                },
+            };
+            const context = vm.createContext({
+                $: () => ({ prop: () => false }),
+                Decimal: {
+                    div: (a, b) => ({ toNumber: () => a / b }),
+                    mul: (a, b) => ({ toNumber: () => a * b }),
+                },
+                __currency_decimal_separator: decimal,
+                __read_number: field => Number(field.val()),
+                __write_number: (field, value) => field.val(Math.round(value)),
+                __currency_trans_from_en: value => Math.round(value),
+                calculate_discounted_unit_price: () => price,
+                calculate_discount: () => 0,
+                update_pos_line_subtotal_text() {},
+                update_inline_profit_percentage() {},
+                validate_inline_discount_field() {},
+            });
+            vm.runInContext(functions.slice(functions.indexOf('function __calculate_amount('), functions.indexOf('//Add specified percentage')), context);
+            vm.runInContext(pos.slice(pos.indexOf('function pos_each_row('), pos.indexOf('function update_inline_profit_percentage(')), context);
+            context.pos_each_row(row);
+            const submitted = fields['input.item_tax'].replace(decimal === ',' ? '.' : ',', '').replace(decimal, '.');
+            assert.equal(Number(submitted).toFixed(4), tax.toFixed(4));
+            assert.equal(fields['span.sell_product_unit_total_tax_text'], Math.round(lineTax));
+            assert.equal(fields['input.pos_line_total'], Math.round(price * qty + lineTax));
+        }
+    }
+});

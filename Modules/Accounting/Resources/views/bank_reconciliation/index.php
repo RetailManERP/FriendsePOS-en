@@ -37,7 +37,7 @@
                         <div class="col-md-2">
                             <select class="form-control form-control-sm" id="filter_status">
                                 <option value=""><?php echo app('translator')->get('accounting::lang.all_statuses'); ?></option>
-                                <option value="draft">Draft</option>
+                                <option value="draft"><?php echo e(__('sale.draft'), false); ?></option>
                                 <option value="completed">Completed</option>
                                 <option value="locked">Locked</option>
                             </select>

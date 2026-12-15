@@ -414,8 +414,8 @@
                 'children' => [
                     'pos_sale.list' => 'POS List',
                     'pos_sale.create' => 'Create POS',
-                    'pos_sale.drafts' => 'Draft List',
-                    'pos_sale.add_draft' => 'Add Draft',
+                    'pos_sale.drafts' => __('lang_v1.list_drafts'),
+                    'pos_sale.add_draft' => __('lang_v1.add_draft'),
                     'pos_sale.sell_return' => 'Sell Return',
                     'pos_sale.discounts' => 'Discounts',
                 ]
@@ -427,7 +427,7 @@
                     'sale.sales_order' => 'Sales Order',
                     'sale.all_sales' => 'All Sales',
                     'sale.add_sale' => 'Add Sale',
-                    'sale.drafts' => 'Draft List',
+                    'sale.drafts' => __('lang_v1.list_drafts'),
                     'sale.list_quotations' => 'List Quotations',
                     'sale.add_quotation' => 'Add Quotation',
                     'sale.sell_return' => 'Sell Return',

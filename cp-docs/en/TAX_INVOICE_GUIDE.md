@@ -92,6 +92,8 @@ Invoice layouts control how your printed invoices look.
    - **Module Fields** — Additional fields for specific features
 5. Click **Save**.
 
+To print notes entered on individual payments, open **5 - Invoice Total details to be shown** when creating or editing a layout. Enable **Show Payment information** and tick **Payment Note**, then save the layout. This works in **Classic for Sale**, **Classic v2–v8**, and the Classic purchase layouts. **Payment Note** starts unchecked on each layout.
+
 📸 *[Screenshot: The Invoice Layout editor with design options]*
 
 ---

@@ -1,5 +1,60 @@
 # Version Log
 
+## 14 December 2026 - POS Draft button and label
+
+- Added Draft beside Sales in the Big Buttons footer. It follows the standard POS permissions and draft settings.
+- Added a location-specific Draft Custom Label under Business Settings → POS. Clearing the field restores the default wording. The label applies to menus, sale statuses, messages, reports and default print headings.
+
+## 14 December 2026 - Big Buttons Customer Selection
+
+- Fixed a hidden customer prompt that blocked the Big Buttons POS when **Force Enter Customer on Each Sale** was enabled.
+- **Select Customer** now lists partial name, business name and phone matches. A unique customer ID still selects the customer automatically.
+
+## 14 December 2026 - POS Barcode Warning
+
+- A missing barcode pauses POS scanning until the cashier clicks **OK**. The POS discards queued scans so they cannot silently enter the bill.
+
+## 14 December 2026 - POS Customer Display
+
+- The customer display remembers where you drag it on each till. Chrome may ask for window management permission to reopen it on another monitor.
+
+## 13 December 2026 - POS Menu Profit
+
+- Fixed **Total Profit** in the POS side menu showing the full sale price. The estimate excludes item tax and deducts the cost of the units in the cart.
+
+## 13 December 2026 - Profit on Tax-Inclusive Purchases
+
+- Corrected purchase costs in Profit & Loss, Product Stock History and Stock Performance when **Is Tax Inclusive?** was checked. Gross profit now excludes the recorded item tax on both purchases and sales.
+
+## 13 December 2026 - POS Receipt Printing
+
+- Fixed a checkout warning on PCs without automatic receipt printing when another till at the same location had it enabled. Configured tills still report print failures.
+
+## 13 December 2026 - POS Invoice Tax
+
+- Fixed POS checkout failing when a location still referenced a removed invoice tax. A hidden, unavailable default with zero invoice tax no longer blocks saving. Product taxes remain unchanged.
+
+## 13 December 2026 - POS Agent Validation
+
+- Fixed express checkout leaving the POS buttons disabled after a required agent warning. Selecting the missing agent clears the warning so the cashier can retry with the same cart.
+
+## 12 December 2026 - Invoice Payment Notes
+
+- Added an optional **Payment Note** checkbox to the invoice layout totals section. It starts unchecked. Enable it to print saved notes with payment details in **Classic for Sale** and **Classic v2–v8**, as well as the Classic purchase designs.
+
+## 11 December 2026 - Stock Adjustment Product Groups
+
+- Selecting **Group (All)** in the Add Stock Adjustment product search adds every variation of the product as a separate row. Existing rows retain their entered quantities and costs.
+
+## 11 December 2026 - Copy Quotation
+
+- **Copy Quotation** opens a prefilled Add Quotation form. Review and edit the details before saving a new quotation.
+
+## 11 December 2026 - Copy Sales Invoice
+
+- Added **Copy Invoice** to the Sales List actions. It opens Add Sale with the original sale details, the current new-sale date default, and a zero payment amount. Saving creates a separate invoice.
+- Fixed **Copy Invoice** so **Save** returns to the Sales List and **Save and Print** opens the new invoice for printing.
+
 ## 10 December 2026 - Kitchen Display Table Groups
 
 - Added **Show Table Orders as Group** under **Business Settings → Kitchen Display**. The Kitchen Display shows one card per table, with the table name above individual order numbers and actions.

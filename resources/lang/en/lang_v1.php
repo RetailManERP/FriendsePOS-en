@@ -1,5 +1,9 @@
 <?php
 return [
+    'copy_invoice' => 'Copy Invoice',
+    'copy_invoice_source' => 'Copied from invoice :invoice. Review the details before saving.',
+    'copy_invoice_customer_unavailable' => 'This invoice cannot be copied because its customer is unavailable.',
+    'copy_invoice_product_unavailable' => 'This invoice cannot be copied because one or more products are unavailable.',
     'enable_editing_product_from_purchase' => 'Enable inline selling price',
     'sales_commission_agent' => 'Sales Commission Agent',
     'sales_commission_agent2' => 'Sales Commission Agent 2',
@@ -116,6 +120,7 @@ return [
     'go_back' => 'Go Back',
     'disable_pay_checkout' => 'Disable Multiple Pay',
     'disable_draft' => 'Disable Draft',
+    'draft_custom_label' => 'Draft Custom Label',
     'disable_express_checkout' => 'Disable Express Checkout',
     'hide_contact_product_suggestion' => 'Don\'t show product suggestion',
     'show_hide_contact_product_suggestion' => 'POS Screen Layout',
@@ -2439,6 +2444,9 @@ return [
          Letterhead will be added at the top of the invoices.',
     'letter_head_help2' => 'Upload only if you want to replace previous letterhead',
     'copy_quotation' => 'Copy Quotation',
+    'copy_quotation_source' => 'Copied from quotation :invoice. Review the details before saving.',
+    'copy_quotation_customer_unavailable' => 'This quotation cannot be copied because its customer is unavailable.',
+    'copy_quotation_product_unavailable' => 'This quotation cannot be copied because one or more products are unavailable.',
     'show_positive_quantity' => 'Show Positive Quantity',
     'show_negative_quantity' => 'Show Negative Quantity',
     'show_zero_quantity' => 'Show Zero Quantity',

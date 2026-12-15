@@ -1,4 +1,4 @@
-<?php if (! $__env->hasRenderedOnce('7b6f07f2-f791-4afb-ab76-5730163000d4')): $__env->markAsRenderedOnce('7b6f07f2-f791-4afb-ab76-5730163000d4'); ?>
+<?php if (! $__env->hasRenderedOnce('2654dcd5-da0d-4342-acb1-1a5eb1a83fab')): $__env->markAsRenderedOnce('2654dcd5-da0d-4342-acb1-1a5eb1a83fab'); ?>
     <link rel="stylesheet" href="<?php echo e(asset('modules/project/sass/project.css?v=' . $asset_v . '.' . filemtime(public_path('modules/project/sass/project.css'))), false); ?>">
 <?php endif; ?>
 

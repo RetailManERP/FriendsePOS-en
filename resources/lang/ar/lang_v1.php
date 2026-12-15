@@ -111,6 +111,7 @@ return array (
   'go_back' => 'رجوع',
   'disable_pay_checkout' => 'تعطيل الدفع',
   'disable_draft' => 'تعطيل المسودة',
+  'draft_custom_label' => 'تسمية المسودة المخصصة',
   'disable_express_checkout' => 'تعطيل الدفع السريع',
   'hide_contact_product_suggestion' => 'عدم عرض اقتراح المنتج',
   'show_hide_contact_product_suggestion' => 'تخطيط شاشة نقاط البيع',

@@ -111,6 +111,7 @@ return array (
   'go_back' => 'واپس جائیں',
   'disable_pay_checkout' => 'ملٹی پل ادائیگی کو غیر فعال کریں',
   'disable_draft' => 'ڈرافٹ کو غیر فعال کریں',
+  'draft_custom_label' => 'ڈرافٹ کا حسب ضرورت نام',
   'disable_express_checkout' => 'ایکسپریس چیک آؤٹ کو غیر فعال کریں',
   'hide_contact_product_suggestion' => 'مصنوعات کی تجویز نہ دکھائیں',
   'show_hide_contact_product_suggestion' => 'پی او ایس اسکرین لے آؤٹ',

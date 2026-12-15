@@ -28,7 +28,7 @@ Stock adjustments let you correct your stock when the physical count doesn't mat
      - **Normal** — Standard adjustment (damage, loss, etc.)
      - **Abnormal** — Unusual circumstances (theft, disaster, etc.)
    - **Reason** — Brief explanation of why the adjustment is needed
-3. Search for products and add them to the list.
+3. Search for products and add them to the list. Choose **Group (All)** to add every variation of a variable product as a separate row. If a variation is already on the form, its current entry is kept.
 4. For each product, enter:
    - **Quantity** — How many to adjust
    - **Action** — Choose:

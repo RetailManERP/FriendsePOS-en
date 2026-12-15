@@ -111,6 +111,7 @@ return array (
   'go_back' => 'Вернуться назад',
   'disable_pay_checkout' => 'Отключить множественную оплату',
   'disable_draft' => 'Отключить черновик',
+  'draft_custom_label' => 'Название черновика',
   'disable_express_checkout' => 'Отключить экспресс-кассу',
   'hide_contact_product_suggestion' => 'Не показывать предложения продуктов',
   'show_hide_contact_product_suggestion' => 'Макет экрана POS-терминала',

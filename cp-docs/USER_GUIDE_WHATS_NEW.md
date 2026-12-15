@@ -1,5 +1,60 @@
 # What's New - User Guide
-**Updated:** 2026-12-09
+**Updated:** 2026-12-14
+
+## Draft on Big Buttons - 2026-12-14
+
+- Tap **Draft** beside **Sales** to save a cart for later. With an empty cart, tap it to find saved drafts if you have viewing permission.
+- To rename Draft, select the location in **Business Settings → POS**, enter a **Draft Custom Label** and save. Clear the field to restore **Draft**.
+
+## Big Buttons Customer Selection - 2026-12-14
+
+- With **Force Enter Customer on Each Sale** enabled, type part of a customer name, business name or phone number and tap the matching customer. Scanning a unique customer ID selects it automatically.
+
+## POS Barcode Warning - 2026-12-14
+
+- If the POS cannot find a scanned item, check the barcode and click **OK**. Rescan any items scanned while the warning was open.
+
+## POS Customer Display - 2026-12-14
+
+- If **Enable automatic placement** appears in the customer display, click it and allow window management. Drag the window to the customer monitor once. The POS will remember the position in this browser profile.
+
+## POS Menu Profit - 2026-12-13
+
+- Open the right-side **POS Menu** to see the estimated gross profit for the current cart. **Total Profit** now deducts the product cost and excludes item tax.
+
+## Profit on Tax-Inclusive Purchases - 2026-12-13
+
+- Entering the same purchase with or without **Is Tax Inclusive?** now gives the same gross profit when the cost and tax amounts match. Refresh the report to see corrected profits for existing sales.
+
+## POS Receipt Printing - 2026-12-13
+
+- Tills using browser printing no longer show a warning because another till has automatic receipts enabled. To print a completed sale again, use **Sales List → Actions → Print Invoice**.
+
+## POS Invoice Tax - 2026-12-13
+
+- A removed default tax no longer blocks checkout when invoice tax is hidden and zero. Product GST stays on the item. If the POS reports an unavailable invoice tax, check the location’s tax selection and the bill total before retrying.
+
+## POS Agent Selection - 2026-12-13
+
+- If the POS asks for **Agent 1** or **Agent 2**, select the missing agent and press the payment button again. The warning clears and your cart stays on screen.
+
+## Invoice Payment Notes - 2026-12-12
+
+- In **Settings → Invoice Settings → Invoice Layouts**, create or edit a layout. Open **5 - Invoice Total details to be shown** and tick **Payment Note**. Keep **Show Payment information** enabled to print the notes with their payments.
+- The option works in **Classic for Sale**, **Classic v2–v8**, and the Classic purchase layouts. Save the option on each layout where you want to print notes.
+
+## Stock Adjustment Product Groups - 2026-12-11
+
+- On **Add Stock Adjustment**, select a business location, search for a variable product, and choose **Group (All)**. Review the quantity or count for each variation before saving.
+
+## Copy Quotation - 2026-12-11
+
+- Choose **Quotations List → Actions → Copy Quotation**. Review the copied details and select **Save** to create a separate quotation.
+
+## Copy Sales Invoice - 2026-12-11
+
+- On the **Sales List**, open **Actions → Copy Invoice** for a finalized sale. Review the prefilled Add Sale form, enter any new payment, and save to create a separate invoice.
+- **Save** returns to the Sales List. **Save and Print** opens the new invoice for printing.
 
 ## Sale Invoices Cash Payments - 2026-12-09
 

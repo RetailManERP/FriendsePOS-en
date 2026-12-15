@@ -10,20 +10,25 @@ const handlerSource = source.slice(source.indexOf('    function getSellSubmitBut
 
 function setup(options = {}) {
     const messages = [], requests = [], document = {}, data = {};
-    const buttons = [{ disabled: false, data: {} }, { disabled: false, data: {} }];
+    const window = {};
+    const buttons = [{ id: options.button || 'submit-sell', disabled: false, data: {} }, { disabled: false, data: {} }];
+    let nativeSubmits = 0;
+    let saveAndPrint = 0;
     let handler;
     function collection(selector, items = []) {
         return {
+            0: items[0],
             length: items.length,
             each(fn) { items.forEach(item => fn.call(item)); return this; },
             find(s) { return collection(s, s === '.product_row' ? [{}] : []); },
-            val() {
-                if (selector === 'select#status') return 'final';
+            val(value) {
+                if (selector === '#is_save_and_print' && value !== undefined) { saveAndPrint = value; return this; }
+                if (selector === 'select#status' || selector === 'input#status') return items.length ? (options.status || 'final') : undefined;
                 if (selector === '#customer_id') return options.customerId === undefined ? 1 : options.customerId;
                 if (selector === '#default_customer_id') return options.defaultCustomerId || '';
                 return 1;
             },
-            attr(key) { return key === 'id' ? 'submit-sell' : '/pos/123'; },
+            attr(key) { return key === 'id' ? items[0].id : (options.copy ? '/pos' : '/pos/123'); },
             prop(key, value) {
                 if (value === undefined) return items[0]?.[key];
                 items.forEach(item => item[key] = value); return this;
@@ -34,16 +39,19 @@ function setup(options = {}) {
             },
             removeData(key) { delete items[0].data[key]; return this; },
             on(event, selector, fn) { if (event === 'click') handler = fn; return this; },
+            trigger() { nativeSubmits++; return this; },
             removeAttr() { return this; }, hide() { return this; },
         };
     }
     function $(selector) {
         if (typeof selector === 'object' && selector !== document) return collection('', [selector]);
-        if (selector === '.sell_submit_action, button#submit-sell, button#save-and-print') return collection('', buttons);
-        return collection(selector, ['select#status', 'form#edit_sell_form'].includes(selector) ? [{}] : []);
+        if (selector === '.sell_submit_action, button#submit-sell, button#save-and-print, button#save-and-new-invoice') return collection('', buttons);
+        const active = options.copy ? ['input#status', 'form#add_sell_form'] : ['select#status', 'form#edit_sell_form'];
+        return collection(selector, active.includes(selector) ? [{}] : []);
     }
     $.each = (object, fn) => Object.entries(object).forEach(([key, value]) => fn(key, value));
     $.isArray = Array.isArray;
+    $.Event = () => ({ isDefaultPrevented: () => false });
     $.ajax = async config => {
         requests.push(config);
         if (config.method === 'GET') {
@@ -52,11 +60,14 @@ function setup(options = {}) {
         } else if (options.saveError) {
             config.error(options.saveError, 'timeout');
         } else {
-            config.success({ success: 1, msg: 'Saved' });
+            config.success({ success: 1, msg: 'Saved', url: options.redirect });
         }
     };
-    const form = collection('', [{ data }]);
+    const form = collection('', [{ data, elements: options.fields || [] }]);
     form.valid = () => options.valid !== false;
+    class FormData {
+        constructor(form) { this.form = form; }
+    }
     vm.runInNewContext(handlerSource, {
         $, document, sell_form: form, sell_form_validator: { focusInvalid() {} },
         base_path: 'http://localhost/workstation',
@@ -65,11 +76,12 @@ function setup(options = {}) {
             return [];
         },
         __read_number: () => 100, sync_sell_line_submit_guard() {},
-        serialize_form_to_nested_object: () => ({ _method: 'PUT' }),
-        window: {}, setTimeout() {}, console: { error() {} },
+        serialize_form_to_nested_object: () => options.copy ? { status: options.status || 'final', is_save_and_print: saveAndPrint } : { _method: 'PUT' },
+        window, FormData, setTimeout(fn) { fn(); }, console: { error() {} },
         toastr: Object.fromEntries(['error', 'warning', 'success'].map(key => [key, message => messages.push(message)])),
     });
-    return { buttons, messages, requests, data,
+    return { buttons, messages, requests, data, window,
+        get nativeSubmits() { return nativeSubmits; },
         click: () => handler.call(buttons[0], { preventDefault() {} }) };
 }
 
@@ -141,4 +153,33 @@ test('save timeout reports uncertain outcome and restores buttons', async () => 
     await state.click();
     assert.match(state.messages[0], /Check the Sales List before trying again/);
     assert.ok(state.buttons.every(button => !button.disabled));
+});
+
+test('copied invoice with a hidden final status checks credit and redirects after saving', async () => {
+    const redirect = 'http://localhost/workstation/sells';
+    const state = setup({ copy: true, redirect });
+    await state.click();
+    assert.deepEqual(state.requests.map(request => request.method), ['GET', 'POST']);
+    assert.equal(state.requests[1].url, '/pos');
+    assert.deepEqual(JSON.parse(state.requests[1].data), { status: 'final', is_save_and_print: 0 });
+    assert.equal(state.nativeSubmits, 0);
+    assert.equal(state.window.location, redirect);
+});
+
+test('copied invoice with an attachment uses multipart and follows the print URL', async () => {
+    const redirect = 'http://localhost/workstation/invoice/token?print_on_load=true';
+    const attachment = { type: 'file', files: [{ name: 'document.pdf' }] };
+    const state = setup({ copy: true, button: 'save-and-print', fields: [attachment], redirect });
+    await state.click();
+    assert.equal(state.requests[1].contentType, false);
+    assert.equal(state.requests[1].data.form.elements[0], attachment);
+    assert.equal(state.nativeSubmits, 0);
+    assert.equal(state.window.location, redirect);
+});
+
+test('non-final sales still use the form submission', async () => {
+    const state = setup({ status: 'quotation' });
+    await state.click();
+    assert.equal(state.requests.length, 0);
+    assert.equal(state.nativeSubmits, 1);
 });
