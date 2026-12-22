@@ -107,6 +107,26 @@ class OfflineSyncUsersTest extends TestCase
         $this->assertTrue($user->roles->isEmpty());
     }
 
+    public function test_download_preserves_missing_visibility_and_accepts_explicit_cloud_changes(): void
+    {
+        $staff = $this->cloudUser(397, false);
+        $staff['user_settings'] = ['product_index_hide_brand' => 1, 'rpt_admin_pl_hide_total_purchase' => 1];
+        $responses = Http::fakeSequence()->push(['data' => [$staff], 'mobile_clients' => []]);
+        $staff['user_settings'] = ['default_location' => 4, 'product_index_hide_brand' => 0];
+        $responses->push(['data' => [$staff], 'mobile_clients' => []]);
+        $controller = $this->syncController();
+
+        foreach ([1, 2] as $download) {
+            $result = $controller->syncUsers();
+            $this->assertTrue($result['success'], $result['msg']);
+        }
+
+        $settings = json_decode(User::findOrFail(397)->user_settings, true);
+        $this->assertSame(1, $settings['rpt_admin_pl_hide_total_purchase']);
+        $this->assertSame(0, $settings['product_index_hide_brand']);
+        $this->assertSame(4, $settings['default_location']);
+    }
+
     public function test_login_enabled_users_require_a_role_from_the_same_business(): void
     {
         DB::table('roles')->insert([

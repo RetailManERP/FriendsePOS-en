@@ -1,5 +1,18 @@
 # What's New - User Guide
-**Updated:** 2026-12-14
+**Updated:** 2026-12-22
+
+## Workstation Transaction Synchronization - 2026-12-22
+
+- Automatic transaction synchronization and **Sync All** attempt sales, sale returns, purchases and expenses for users with the required permissions. Purchase and expense uploads run in batches. Automatic sync waits until recent sale returns are eligible before uploading them.
+- Use **Synchronization → Upload Synchronization → Sale Returns → Sync** to retry returns manually. Its **Last Synced** date reflects sale returns rather than sales. Sync the original sale first; if the cloud reports a conflicting return or refund, review the records before retrying. Cloud Connector receiver updates may be required for the new behavior.
+
+## Workstation Cash Register Numbers - 2026-12-22
+
+- New cash registers opened on a workstation include its configured location and station IDs. For example, location **01**, station **01**, year **2026**, and sequence **2** produce **CR01012026-000002**. Existing registers keep their original numbers. Configure both workstation IDs before opening a new register.
+
+## Workstation Sales and Cash Register Sync - 2026-12-22
+
+- When syncing sales, a missing cloud cash register or Connector route is reported as a pending register-close warning with the register ID. Check the sales result and verify the invoices in the cloud; investigate the register and Connector API before retrying. The register remains pending until it is successfully closed in the cloud.
 
 ## Draft on Big Buttons - 2026-12-14
 

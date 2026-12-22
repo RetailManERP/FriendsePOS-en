@@ -1,4 +1,3 @@
-
 <?php $__env->startSection('title', __('warehouse::lang.warehouse_stock')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -22,6 +21,9 @@
             </div>
         <?php $__env->endSlot(); ?>
 
+        <?php if($warehouses->isEmpty()): ?>
+            <div class="alert alert-warning"><?php echo app('translator')->get('warehouse::lang.no_accessible_warehouse'); ?></div>
+        <?php endif; ?>
         <div class="row">
             <div class="col-md-4">
                 <div class="form-group">
@@ -45,7 +47,12 @@
                     <th><?php echo app('translator')->get('warehouse::lang.quantity'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.reserved'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.available'); ?></th>
-                    <th><?php echo app('translator')->get('warehouse::lang.expiry_date'); ?></th>
+                    <?php if($showLotNumber): ?>
+                        <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                    <?php endif; ?>
+                    <?php if($showExpiry): ?>
+                        <th><?php echo app('translator')->get('warehouse::lang.expiry_date'); ?></th>
+                    <?php endif; ?>
                 </tr>
             </thead>
         </table>
@@ -67,13 +74,18 @@
                 }
             },
             columns: [
-                { data: 'warehouse_name', name: 'warehouses.name' },
-                { data: 'product_display', name: 'products.name' },
-                { data: 'sku', name: 'variations.sub_sku' },
+                { data: 'warehouse_name', name: 'warehouse_name' },
+                { data: 'product_display', name: 'product_name' },
+                { data: 'sku', name: 'sub_sku' },
                 { data: 'quantity', name: 'quantity' },
                 { data: 'reserved_quantity', name: 'reserved_quantity' },
                 { data: 'available', name: 'available', orderable: false, searchable: false },
-                { data: 'expiry_date', name: 'expiry_date' },
+                <?php if($showLotNumber): ?>
+                    { data: 'lot_number', name: 'lot_number', defaultContent: '-' },
+                <?php endif; ?>
+                <?php if($showExpiry): ?>
+                    { data: 'expiry_date', name: 'expiry_date' },
+                <?php endif; ?>
             ]
         });
 

@@ -1,4 +1,3 @@
-
 <?php $__env->startSection('title', __('warehouse::lang.warehouse_details')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -65,11 +64,11 @@
                 <hr>
                 <div class="row text-center">
                     <div class="col-xs-6">
-                        <h4><?php echo e($zones_count, false); ?></h4>
+                        <h4><?php echo e($storage->zones_count ?? 0, false); ?></h4>
                         <p class="text-muted"><?php echo app('translator')->get('warehouse::lang.zones'); ?></p>
                     </div>
                     <div class="col-xs-6">
-                        <h4><?php echo e($bins_count, false); ?></h4>
+                        <h4><?php echo e($storage->bin_locations_count ?? 0, false); ?></h4>
                         <p class="text-muted"><?php echo app('translator')->get('warehouse::lang.bin_locations'); ?></p>
                     </div>
                 </div>
@@ -78,12 +77,14 @@
                     <a href="<?php echo e(route('warehouse.stock', ['warehouse_id' => $warehouse->id]), false); ?>" class="btn btn-primary btn-sm">
                         <i class="fas fa-boxes"></i> <?php echo app('translator')->get('warehouse::lang.view_stock'); ?>
                     </a>
-                    <a href="<?php echo e(route('warehouse.zones', $warehouse->id), false); ?>" class="btn btn-info btn-sm">
+                    <?php if($storage): ?>
+                    <a href="<?php echo e(route('warehouse.zones', $storage->id), false); ?>" class="btn btn-info btn-sm">
                         <i class="fas fa-th-large"></i> <?php echo app('translator')->get('warehouse::lang.zones'); ?>
                     </a>
-                    <a href="<?php echo e(route('warehouse.bins', $warehouse->id), false); ?>" class="btn btn-default btn-sm">
+                    <a href="<?php echo e(route('warehouse.bins', $storage->id), false); ?>" class="btn btn-default btn-sm">
                         <i class="fas fa-map-marker-alt"></i> <?php echo app('translator')->get('warehouse::lang.bin_locations'); ?>
                     </a>
+                    <?php endif; ?>
                 </div>
             <?php echo $__env->renderComponent(); ?>
         </div>

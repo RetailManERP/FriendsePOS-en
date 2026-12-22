@@ -8,7 +8,7 @@
     <h1><?php echo app('translator')->get('warehouse::lang.edit_transfer'); ?> - <?php echo e($sell_transfer->ref_no, false); ?></h1>
 </section>
 
-<?php ($show_lot_column = (bool) session('business.enable_lot_number')); ?>
+<?php ($show_lot_column = session('business.enable_lot_number') == 1); ?>
 <section class="content">
     <input type="hidden" id="page_type" value="purchase">
     <input type="hidden" id="wh_transfer_page" value="1">

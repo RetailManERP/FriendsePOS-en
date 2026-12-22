@@ -10,6 +10,9 @@ return [
     */
     'payment_types'=> 'Payment Types',
     'sale' => 'Sales',
+    'default_location' => 'Default Location',
+    'unavailable_location' => ':name (unavailable for sales)',
+    'default_location_unavailable' => 'Your default location is unavailable. Check its license and your access. Confirm the selected location before saving.',
     'sale_no' => 'Sales No.',
     'sells' => 'Sales',
     'sell' => 'Sale',

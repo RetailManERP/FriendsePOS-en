@@ -5,7 +5,7 @@
   $sheet_width = '210mm';
   $sheet_min_height = '297mm';
   $page_size = 'A4 portrait';
-  $show_lot = $sell_transfer->sell_lines->contains(function($line) {
+  $show_lot = $show_lot_column && $sell_transfer->sell_lines->contains(function($line) {
     return !empty(optional($line->lot_details)->lot_number);
   });
   $line_total_amount = $sell_transfer->sell_lines->sum(function ($line) {

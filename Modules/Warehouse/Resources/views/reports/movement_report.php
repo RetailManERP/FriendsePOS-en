@@ -1,4 +1,3 @@
-
 <?php $__env->startSection('title', __('warehouse::lang.movement_report')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -12,6 +11,7 @@
     <?php $__env->startComponent('components.widget', ['class' => 'box-primary']); ?>
         <form method="GET" action="<?php echo e(route('warehouse.reports.movements'), false); ?>">
             <div class="row">
+                <?php echo $__env->make('warehouse::reports.warehouse_filter', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
                 <div class="col-md-3">
                     <div class="form-group">
                         <label><?php echo app('translator')->get('lang_v1.date_range'); ?>:</label>
@@ -50,7 +50,7 @@
                         <td><?php echo e(number_format($movement->total_qty, 2), false); ?></td>
                     </tr>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_18): ?>
-                    <tr><td colspan="3" class="text-center text-muted"><?php echo app('translator')->get('lang_v1.no_data'); ?></td></tr>
+                    <tr><td colspan="3" class="text-center text-muted"><?php echo app('translator')->get('warehouse::lang.no_data'); ?></td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

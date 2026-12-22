@@ -80,10 +80,18 @@
                                         <?php echo app('translator')->get('warehouse::lang.transfer_report'); ?>
                                     </a>
                                 </li>
+                                <?php if(session('business.enable_product_expiry') == 1): ?>
+                                    <li>
+                                        <a class="dropdown-item <?php if(request()->segment(3) == 'expiry'): ?> active <?php endif; ?>"
+                                           href="<?php echo e(action([\Modules\Warehouse\Http\Controllers\ReportController::class, 'expiryReport']), false); ?>">
+                                            <?php echo app('translator')->get('warehouse::lang.expiry_report'); ?>
+                                        </a>
+                                    </li>
+                                <?php endif; ?>
                                 <li>
-                                    <a class="dropdown-item <?php if(request()->segment(3) == 'expiry'): ?> active <?php endif; ?>"
-                                       href="<?php echo e(action([\Modules\Warehouse\Http\Controllers\ReportController::class, 'expiryReport']), false); ?>">
-                                        <?php echo app('translator')->get('warehouse::lang.expiry_report'); ?>
+                                    <a class="dropdown-item <?php if(request()->segment(3) == 'movements'): ?> active <?php endif; ?>"
+                                       href="<?php echo e(action([\Modules\Warehouse\Http\Controllers\ReportController::class, 'movementReport']), false); ?>">
+                                        <?php echo app('translator')->get('warehouse::lang.movement_report'); ?>
                                     </a>
                                 </li>
                                 <?php endif; ?>

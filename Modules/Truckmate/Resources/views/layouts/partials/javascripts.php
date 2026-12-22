@@ -380,8 +380,8 @@
 		
 		var total_payable = price_total + order_tax - discount;
 
-		var rounding_multiple = $('#amount_rounding_method').val() ? parseFloat($('#amount_rounding_method').val()) : 0;
-		var round_off_data = __round(total_payable, rounding_multiple);
+		var rounding = $('#amount_rounding_method');
+		var round_off_data = __round(total_payable, rounding.val(), rounding.attr('data-method'));
 		var total_payable_rounded = round_off_data.number;
 
 		var round_off_amount = round_off_data.diff;

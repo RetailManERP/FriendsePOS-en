@@ -113,7 +113,7 @@
 			}
 			$show_category_column = !empty($user_settings['stock_transfer_show_category_column']);
 			$show_cost_value = $show_cost_value && (!empty($user_settings['stock_transfer_show_price_column']) || $is_admin);
-			$show_lot_column = (bool) session('business.enable_lot_number');
+			$show_lot_column = session('business.enable_lot_number') == 1;
 			$colspan = 5 + (int) $show_lot_column + (int) ($hide_brand === '') + (int) $show_category_column;
 			?>
         <div class="row">
@@ -341,7 +341,7 @@ $(document).ready(function() {
         $.ajax({
             method: 'POST',
             url: '/stock-adjustments/get_product_row',
-            data: { row_index: row_index, variation_id: variation_id, location_id: location_id, type: 'stock_transfer', warehouse_transfer_create: 1, warehouse_transfer_lot_column: 1, show_selling_price: 0 },
+            data: { row_index: row_index, variation_id: variation_id, location_id: location_id, type: 'stock_transfer', warehouse_transfer_create: 1, warehouse_transfer_lot_column: <?php echo json_encode($show_lot_column, 15, 512) ?>, show_selling_price: 0 },
             dataType: 'html',
             success: await function (result) {
                 $('table#stock_transfer_product_table tbody').append(result);

@@ -1,4 +1,3 @@
-
 <?php $__env->startSection('title', __('warehouse::lang.stock_movements')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -10,6 +9,9 @@
 
 <section class="content">
     <?php $__env->startComponent('components.widget', ['class' => 'box-primary']); ?>
+        <?php if($warehouses->isEmpty()): ?>
+            <div class="alert alert-warning"><?php echo app('translator')->get('warehouse::lang.no_accessible_warehouse'); ?></div>
+        <?php endif; ?>
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
@@ -17,7 +19,7 @@
                     <select class="form-control select2" id="warehouse_filter">
                         <option value=""><?php echo app('translator')->get('warehouse::lang.all_warehouses'); ?></option>
                         <?php $__currentLoopData = $warehouses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $id => $name): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <option value="<?php echo e($id, false); ?>"><?php echo e($name, false); ?></option>
+                            <option value="<?php echo e($id, false); ?>" <?php if(request("warehouse_id") == $id): echo 'selected'; endif; ?>><?php echo e($name, false); ?></option>
                         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                     </select>
                 </div>
@@ -48,7 +50,9 @@
                     <th><?php echo app('translator')->get('warehouse::lang.product'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.movement_type'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.quantity'); ?></th>
-                    <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                    <?php if($showLotNumber): ?>
+                        <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                    <?php endif; ?>
                     <th><?php echo app('translator')->get('warehouse::lang.warehouse_notes'); ?></th>
                     <th><?php echo app('translator')->get('lang_v1.added_by'); ?></th>
                 </tr>
@@ -73,14 +77,16 @@
                 }
             },
             columns: [
-                { data: 'created_at', name: 'warehouse_stock_movements.created_at' },
-                { data: 'warehouse_name', name: 'warehouses.name' },
-                { data: 'product_display', name: 'products.name' },
-                { data: 'type', name: 'warehouse_stock_movements.type' },
-                { data: 'quantity', name: 'warehouse_stock_movements.quantity' },
-                { data: 'lot_number', name: 'warehouse_stock_movements.lot_number' },
-                { data: 'notes', name: 'warehouse_stock_movements.notes' },
-                { data: 'user', name: 'users.first_name', orderable: false },
+                { data: 'created_at', name: 'created_at' },
+                { data: 'warehouse_name', name: 'warehouse_name' },
+                { data: 'product_display', name: 'product_name' },
+                { data: 'type', name: 'type' },
+                { data: 'quantity', name: 'quantity' },
+                <?php if($showLotNumber): ?>
+                    { data: 'lot_number', name: 'lot_number' },
+                <?php endif; ?>
+                { data: 'notes', name: 'notes' },
+                { data: 'user', name: 'first_name', orderable: false },
             ],
             order: [[0, 'desc']]
         });

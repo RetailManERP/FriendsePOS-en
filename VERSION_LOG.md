@@ -1,5 +1,17 @@
 # Version Log
 
+## 22 December 2026 - Workstation Transaction Synchronization
+
+- Automatic sync and Sync All include sale returns, purchases and expenses alongside sales. Sale return failures and conflicting cloud records remain visible and pending.
+
+## 22 December 2026 - Workstation Cash Register Numbers
+
+- New workstation cash register numbers include the configured location and station IDs; existing register names remain unchanged.
+
+## 22 December 2026 - Workstation Sales and Cash Register Sync
+
+- Sales sync now reports a pending cash-register close separately when the cloud register or Connector route returns 404. Other register closures can continue.
+
 ## 14 December 2026 - POS Draft button and label
 
 - Added Draft beside Sales in the Big Buttons footer. It follows the standard POS permissions and draft settings.

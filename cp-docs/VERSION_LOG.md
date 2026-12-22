@@ -1,4 +1,33 @@
+## Version 9.01.0
+
+**Release Date:** 2026-12-23
+
+### Module: Encoded Build
+
+#### New Features
+
+#### Improvements
+
+#### Bug Fixes
+- Fixed the encoded build's allowed-server list so both `friendsepos.co.uk` and its subdomains, including `buyfresh.friendsepos.co.uk`, are accepted.
+
+#### UI / UX Changes
+
+#### Technical Updates
+
 ## Version 9.00.8
+
+### 22 December 2026 - Workstation Transaction Synchronization
+
+- Automatic transaction sync and Sync All include sales, sale returns, purchases and expenses for permitted users. Sale returns report upload failures and show their own last-sync date; returns with conflicting cloud totals or payments remain pending for review.
+
+### 22 December 2026 - Workstation Cash Register Numbers
+
+- New workstation cash register numbers include both the configured location and station IDs, such as **CR01012026-000002** for location 01 and station 01. Existing register names remain unchanged.
+
+### 22 December 2026 - Workstation Sales and Cash Register Sync
+
+- Sales synchronization reports its upload result separately when a cash-register close returns 404. The affected register remains pending, other closures can continue, and a warning identifies the cloud register ID for investigation.
 
 ### 14 December 2026 - Draft on Big Buttons
 

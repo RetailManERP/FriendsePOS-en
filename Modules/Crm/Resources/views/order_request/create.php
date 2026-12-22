@@ -13,7 +13,7 @@
 </section>
 <!-- Main content -->
 <section class="content no-print">
-<input type="hidden" id="amount_rounding_method" value="<?php echo e($pos_settings['amount_rounding_method'] ?? '', false); ?>">
+<?php echo $__env->make('sell.partials.amount_rounding', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 <?php if(count($business_locations) > 0): ?>
 <div class="row">
 	<div class="col-sm-3">

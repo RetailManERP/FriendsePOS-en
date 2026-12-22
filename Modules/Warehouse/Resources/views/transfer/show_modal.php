@@ -71,7 +71,9 @@
                         <th>#</th>
                         <th><?php echo app('translator')->get('warehouse::lang.product'); ?></th>
                         <th><?php echo app('translator')->get('warehouse::lang.sku'); ?></th>
-                        <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                        <?php if($show_lot_column): ?>
+                            <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                        <?php endif; ?>
                         <th><?php echo app('translator')->get('warehouse::lang.quantity_sent'); ?></th>
                         <th>Cost Price</th>
                         <th><?php echo app('translator')->get('sale.subtotal'); ?></th>
@@ -90,7 +92,9 @@
                                 <?php endif; ?>
                             </td>
                             <td><?php echo e(optional($line->variations)->sub_sku ?? optional($line->product)->sku, false); ?></td>
-                            <td><?php echo e(optional($line->lot_details)->lot_number ?? '-', false); ?></td>
+                            <?php if($show_lot_column): ?>
+                                <td><?php echo e(optional($line->lot_details)->lot_number ?? '-', false); ?></td>
+                            <?php endif; ?>
                             <td><?php echo e(number_format($line->quantity, session('business.quantity_precision', 2), session('currency')['decimal_separator'], session('currency')['thousand_separator']), false); ?></td>
                             <td><?php echo e(number_format($line->unit_price ?? 0, session('business.currency_precision', 2), session('currency')['decimal_separator'], session('currency')['thousand_separator']), false); ?></td>
                             <td><?php echo e(number_format(($line->quantity ?? 0) * ($line->unit_price ?? 0), session('business.currency_precision', 2), session('currency')['decimal_separator'], session('currency')['thousand_separator']), false); ?></td>

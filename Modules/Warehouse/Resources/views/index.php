@@ -1,4 +1,3 @@
-
 <?php $__env->startSection('title', __('warehouse::lang.warehouse_management')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -16,7 +15,7 @@
 
     
     <div class="row">
-        <div class="col-md-3 col-sm-6">
+        <div class="col-md-<?php echo e(is_null($expiring_soon) ? 4 : 3, false); ?> col-sm-6">
             <?php $__env->startComponent('components.widget'); ?>
                 <div class="d-flex align-items-center">
                     <div class="rounded-circle d-flex align-items-center justify-content-center me-3 bg-light-primary text-primary" style="width:50px; height:50px; min-width:50px;">
@@ -29,7 +28,7 @@
                 </div>
             <?php echo $__env->renderComponent(); ?>
         </div>
-        <div class="col-md-3 col-sm-6">
+        <div class="col-md-<?php echo e(is_null($expiring_soon) ? 4 : 3, false); ?> col-sm-6">
             <?php $__env->startComponent('components.widget'); ?>
                 <div class="d-flex align-items-center">
                     <div class="rounded-circle d-flex align-items-center justify-content-center me-3 bg-light-info text-info" style="width:50px; height:50px; min-width:50px;">
@@ -43,7 +42,7 @@
                 </div>
             <?php echo $__env->renderComponent(); ?>
         </div>
-        <div class="col-md-3 col-sm-6">
+        <div class="col-md-<?php echo e(is_null($expiring_soon) ? 4 : 3, false); ?> col-sm-6">
             <?php $__env->startComponent('components.widget'); ?>
                 <div class="d-flex align-items-center">
                     <div class="rounded-circle d-flex align-items-center justify-content-center me-3 bg-light-warning text-warning" style="width:50px; height:50px; min-width:50px;">
@@ -59,6 +58,7 @@
                 </div>
             <?php echo $__env->renderComponent(); ?>
         </div>
+        <?php if(!is_null($expiring_soon)): ?>
         <div class="col-md-3 col-sm-6">
             <?php $__env->startComponent('components.widget'); ?>
                 <div class="d-flex align-items-center">
@@ -72,6 +72,7 @@
                 </div>
             <?php echo $__env->renderComponent(); ?>
         </div>
+        <?php endif; ?>
     </div>
 
     
@@ -207,15 +208,15 @@
                                 </a>
                                 <br>
                                 <small class="text-muted">
-                                    <?php echo e(optional($transfer->sourceWarehouse)->name, false); ?>
+                                    <?php echo e($transfer->source_name, false); ?>
 
                                     <i class="fas fa-arrow-right mx-1"></i>
-                                    <?php echo e(optional($transfer->destinationWarehouse)->name, false); ?>
+                                    <?php echo e($transfer->destination_name, false); ?>
 
                                 </small>
                             </div>
                             <div class="text-end">
-                                <small class="text-muted"><?php echo e($transfer->created_at ? $transfer->created_at->format('M d') : '', false); ?></small>
+                                <small class="text-muted"><?php echo e(\Carbon\Carbon::parse($transfer->transaction_date)->format('M d'), false); ?></small>
                                 <br>
                                 <?php
                                     $statusColors = [
@@ -227,8 +228,8 @@
                                         'cancelled' => 'bg-danger',
                                     ];
                                 ?>
-                                <span class="badge <?php echo e($statusColors[$transfer->status] ?? 'bg-secondary', false); ?>">
-                                    <?php echo app('translator')->get('warehouse::lang.status_' . $transfer->status); ?>
+                                <span class="badge <?php echo e($statusColors[$transfer->display_status] ?? 'bg-secondary', false); ?>">
+                                    <?php echo app('translator')->get('warehouse::lang.status_' . $transfer->display_status); ?>
                                 </span>
                             </div>
                         </div>
@@ -257,9 +258,9 @@
                         <tbody>
                             <?php $__empty_18 = true; $__currentLoopData = $recent_movements; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $movement): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_18 = false; ?>
                                 <tr>
-                                    <td><small><?php echo e($movement->created_at->format('M d'), false); ?></small></td>
-                                    <td><small><?php echo e(optional($movement->warehouse)->name, false); ?></small></td>
-                                    <td><small><?php echo e(optional($movement->product)->name, false); ?></small></td>
+                                    <td><small><?php echo e(\Carbon\Carbon::parse($movement->created_at)->format('M d'), false); ?></small></td>
+                                    <td><small><?php echo e($movement->warehouse_name, false); ?></small></td>
+                                    <td><small><?php echo e($movement->product_name, false); ?></small></td>
                                     <td>
                                         <span class="badge bg-<?php echo e($movement->quantity > 0 ? 'success' : 'danger', false); ?>">
                                             <?php echo app('translator')->get('warehouse::lang.movement_' . $movement->type); ?>
@@ -349,9 +350,7 @@
     <?php if($stock_by_warehouse->count() > 0): ?>
     <script>
         $(function() {
-            var warehouseData = <?php echo json_encode($stock_by_warehouse->map(function($s) {
-                return ['name' => optional($s->warehouse)->name ?? 'Unknown', 'qty' => (float) $s->total_qty];
-            })->values(), 512) ?>;
+            var warehouseData = <?php echo json_encode($stock_by_warehouse, 15, 512) ?>;
 
             if (typeof Highcharts !== 'undefined') {
                 Highcharts.chart('stock_by_warehouse_chart', {

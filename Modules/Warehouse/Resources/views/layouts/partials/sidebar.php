@@ -61,7 +61,9 @@
                         <li class="divider" style="border-top:1px solid #444;margin:4px 0;"></li>
                         <li><a href="<?php echo e(route('warehouse.reports.stock-summary'), false); ?>"><i class="fa fa-clipboard-list"></i> <?php echo app('translator')->get('warehouse::lang.stock_summary_report'); ?></a></li>
                         <li><a href="<?php echo e(route('warehouse.reports.transfers'), false); ?>"><i class="fa fa-exchange-alt"></i> <?php echo app('translator')->get('warehouse::lang.transfer_report'); ?></a></li>
-                        <li><a href="<?php echo e(route('warehouse.reports.expiry'), false); ?>"><i class="fa fa-calendar-times"></i> <?php echo app('translator')->get('warehouse::lang.expiry_report'); ?></a></li>
+                        <?php if(session('business.enable_product_expiry') == 1): ?>
+                            <li><a href="<?php echo e(route('warehouse.reports.expiry'), false); ?>"><i class="fa fa-calendar-times"></i> <?php echo app('translator')->get('warehouse::lang.expiry_report'); ?></a></li>
+                        <?php endif; ?>
                         <li><a href="<?php echo e(route('warehouse.reports.movements'), false); ?>"><i class="fa fa-route"></i> <?php echo app('translator')->get('warehouse::lang.movement_report'); ?></a></li>
                     <?php endif; ?>
                 </ul>

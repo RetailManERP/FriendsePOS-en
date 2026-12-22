@@ -26,7 +26,7 @@ class UnmanagedStockReindexTest extends TestCase
             'business_locations' => 'id INTEGER PRIMARY KEY, business_id INTEGER, name TEXT, is_active INTEGER, accounting_default_map TEXT',
             'products' => 'id INTEGER PRIMARY KEY, business_id INTEGER, enable_stock INTEGER, name TEXT, deleted_at TEXT',
             'variations' => 'id INTEGER PRIMARY KEY, product_id INTEGER, product_variation_id INTEGER, sub_sku TEXT, default_purchase_price REAL, dpp_inc_tax REAL, deleted_at TEXT',
-            'transactions' => 'id INTEGER PRIMARY KEY, business_id INTEGER, location_id INTEGER, type TEXT, status TEXT, return_parent_id INTEGER, transaction_date TEXT, created_by INTEGER, deleted_at TEXT',
+            'transactions' => 'id INTEGER PRIMARY KEY, business_id INTEGER, location_id INTEGER, type TEXT, status TEXT, return_parent_id INTEGER, transaction_date TEXT, created_by INTEGER, deleted_at TEXT, fbr_di_status TEXT',
             'transaction_sell_lines' => 'id INTEGER PRIMARY KEY, transaction_id INTEGER, product_id INTEGER, variation_id INTEGER, quantity REAL, foc_quantity REAL, quantity_returned REAL, cost_price REAL, deleted_at TEXT',
             'purchase_lines' => 'id INTEGER PRIMARY KEY, transaction_id INTEGER, product_id INTEGER, variation_id INTEGER, purchase_price REAL, quantity REAL, foc_quantity REAL, quantity_sold REAL, quantity_adjusted REAL, quantity_returned REAL, mfg_quantity_used REAL, deleted_at TEXT',
             'transaction_sell_lines_purchase_lines' => 'id INTEGER PRIMARY KEY, sell_line_id INTEGER, purchase_line_id INTEGER, quantity REAL, qty_returned REAL, deleted_at TEXT',

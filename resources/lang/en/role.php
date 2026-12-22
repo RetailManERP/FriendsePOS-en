@@ -99,7 +99,7 @@ return [
     'sell.view_own' => 'View Own POS sell',
     'sell.create' => 'Add POS sell',
     'sell.update' => 'Edit POS sell',
-    'sell.disable_update_paid' => 'Disable Update Sale when Paid',
+    'sell.disable_update_paid' => 'Disable Edit Sale when Paid',
     'sell.delete' => 'Delete POS sell',
     'sell.change_location' => 'Change sell location',
 

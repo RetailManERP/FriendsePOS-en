@@ -7,7 +7,7 @@ function harness() {
     const requests = [];
     const context = {
         pos_product_search_request: null, pos_server_search_timer: null, pos_search_box_speed: 300,
-        window: {}, scanGeneration: 0, ignoreEmptyResponse: false,
+        window: {}, scanGeneration: 0, ignoreEmptyResponse: false, scalePrefix: '',
     };
     context.$ = () => ({ length: 1, val: () => '1', each() {} });
     context.$.getJSON = (url, data, response) => {

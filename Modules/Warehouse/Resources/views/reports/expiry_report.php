@@ -1,4 +1,3 @@
-
 <?php $__env->startSection('title', __('warehouse::lang.expiry_report')); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -12,6 +11,7 @@
     <?php $__env->startComponent('components.widget', ['class' => 'box-primary']); ?>
         <form method="GET" action="<?php echo e(route('warehouse.reports.expiry'), false); ?>">
             <div class="row">
+                <?php echo $__env->make('warehouse::reports.warehouse_filter', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
                 <div class="col-md-3">
                     <div class="form-group">
                         <label><?php echo app('translator')->get('warehouse::lang.expiring_in_days', ['days' => '']); ?>:</label>
@@ -27,13 +27,18 @@
             </div>
         </form>
 
+        <?php
+            $showLotNumber = session('business.enable_lot_number') == 1;
+        ?>
         <table class="table table-bordered table-striped">
             <thead>
                 <tr>
                     <th><?php echo app('translator')->get('warehouse::lang.warehouse'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.product'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.sku'); ?></th>
-                    <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                    <?php if($showLotNumber): ?>
+                        <th><?php echo app('translator')->get('warehouse::lang.lot_number'); ?></th>
+                    <?php endif; ?>
                     <th><?php echo app('translator')->get('warehouse::lang.quantity'); ?></th>
                     <th><?php echo app('translator')->get('warehouse::lang.expiry_date'); ?></th>
                     <th>Days Left</th>
@@ -42,8 +47,8 @@
             <tbody>
                 <?php $__empty_18 = true; $__currentLoopData = $expiring_items; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_18 = false; ?>
                     <?php
-                        $days_left = \Carbon\Carbon::parse($item->expiry_date)->diffInDays(now(), false);
-                        $is_expired = \Carbon\Carbon::parse($item->expiry_date)->isPast();
+                        $days_left = today()->diffInDays(\Carbon\Carbon::parse($item->expiry_date), false);
+                        $is_expired = $days_left < 0;
                     ?>
                     <tr class="<?php echo e($is_expired ? 'bg-danger' : ($days_left <= 7 ? 'bg-warning' : ''), false); ?>">
                         <td><?php echo e($item->warehouse_name, false); ?></td>
@@ -56,19 +61,21 @@
                             <?php endif; ?>
                         </td>
                         <td><?php echo e($item->sub_sku, false); ?></td>
-                        <td><?php echo e($item->lot_number ?? '-', false); ?></td>
+                        <?php if($showLotNumber): ?>
+                            <td><?php echo e($item->lot_number ?? '-', false); ?></td>
+                        <?php endif; ?>
                         <td><?php echo e(number_format($item->quantity, 2), false); ?></td>
                         <td><?php echo e($item->expiry_date, false); ?></td>
                         <td>
                             <?php if($is_expired): ?>
                                 <span class="text-danger font-bold">Expired</span>
                             <?php else: ?>
-                                <?php echo e(abs($days_left), false); ?> days
+                                <?php echo e($days_left, false); ?> days
                             <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_18): ?>
-                    <tr><td colspan="7" class="text-center text-muted"><?php echo app('translator')->get('warehouse::lang.no_expiring_items'); ?></td></tr>
+                    <tr><td colspan="<?php echo e($showLotNumber ? 7 : 6, false); ?>" class="text-center text-muted"><?php echo app('translator')->get('warehouse::lang.no_expiring_items'); ?></td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

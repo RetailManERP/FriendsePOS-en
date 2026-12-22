@@ -177,6 +177,7 @@ return [
     // Reports
     'reports' => 'Reports',
     'stock_summary_report' => 'Stock Summary',
+    'no_accessible_warehouse' => 'No active warehouse is available to this account. Check the warehouse status and the user’s location access.',
     'transfer_report' => 'Transfer Report',
     'expiry_report' => 'Expiry Report',
     'movement_report' => 'Movement Report',
