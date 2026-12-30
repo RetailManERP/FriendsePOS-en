@@ -20,25 +20,14 @@ Stock adjustments let you correct your stock when the physical count doesn't mat
 ### How to Add a Stock Adjustment
 
 1. Go to **Stock Adjustment → Add Stock Adjustment** from the left sidebar.
-2. Fill in:
-   - **Business Location** — Which location's stock you're adjusting
-   - **Reference Number** — Auto-generated or enter your own
-   - **Adjustment Date** — When the adjustment was discovered
-   - **Adjustment Type**:
-     - **Normal** — Standard adjustment (damage, loss, etc.)
-     - **Abnormal** — Unusual circumstances (theft, disaster, etc.)
-   - **Reason** — Brief explanation of why the adjustment is needed
-3. Search for products and add them to the list. Choose **Group (All)** to add every variation of a variable product as a separate row. If a variation is already on the form, its current entry is kept.
-4. For each product, enter:
-   - **Quantity** — How many to adjust
-   - **Action** — Choose:
-     - **Remove from stock** — Reduce the count (e.g., damaged items)
-     - **Add to stock** — Increase the count (e.g., found items)
+2. Choose the business location and adjustment type first. Check the reference and date. Changing location or type clears the rows and can leave an earlier recovery amount in place.
+3. Enter at least two characters in product search. One match can be selected automatically. Choose one variation or **Group (All)** when offered. The group requests a row for each eligible variation still needed. Wait for loading and compare the rows with your list. Existing matches are normally skipped. Check for missing rows or changed values after a failed lookup.
+4. For **Stock Adjustment**, verify each adjustment quantity and cost. For **Stock Take**, enter the actual count for every row. The difference is counted quantity minus on-hand quantity. For example, counting 7 against 10 gives −3. A default zero is not a physical count. Check the differences and any recovery amount.
 5. Click **Save**.
 
 📸 *[Screenshot: The Add Stock Adjustment form with products and quantities]*
 
-> ⚠️ **Important:** Stock adjustments directly change your stock levels. Always double-check the quantities before saving.
+> **Before loading rows** — If automatic stock reconciliation is enabled, loading an item can correct a stored balance that differs from its history, even before you click **Save**. Clearing the form does not reverse that correction.
 
 ---
 
@@ -51,6 +40,27 @@ Stock adjustments let you correct your stock when the physical count doesn't mat
 📸 *[Screenshot: The stock adjustments list]*
 
 ---
+
+## Monitor or cancel a stock reindex
+
+Open **Notifications** and check the location and current item number. The percentage can remain unchanged while one item is being processed. If the job stays queued, ask an administrator to check the queue worker before requesting a second run.
+
+Choose **Cancel** on the intended job and wait for **Cancelled**. A cancelled queued job cannot restart when a worker picks it up later. An interrupted item rolls back during processing. Earlier completed items remain in place. If a complete rebuild is required, start a fresh run once the first job has stopped. Check stock history and profit for the same location after completion.
+
+## Check warehouse stock and transfers
+
+1. In **Warehouses → Reports**, select a permitted warehouse. Compare **Stock Summary** with the stock list. Available quantity is physical quantity less reserved units.
+2. Check the movement and transfer reports for the same period. A transfer is an issue at the source and a receipt at the destination. Check the direction of each adjustment.
+3. To review expiring lots, choose the expiry period. The report considers remaining quantities from received lots.
+
+In **Business Settings → Product**, configure the two tracking options independently, then save and reopen the relevant screen.
+
+| Setting turned off | What disappears |
+| --- | --- |
+| Enable Product Expiry | Warehouse expiry report and the Expiry Date column on warehouse stock |
+| Enable Lot Number | Lot Number on stock, movements, expiry reports and transfer creation, editing, detail views and printouts |
+
+You can review expiry dates with lot numbers hidden when expiry tracking is enabled.
 
 ## Stock Transfers
 

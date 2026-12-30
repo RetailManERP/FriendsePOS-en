@@ -78,6 +78,12 @@ The Cash Flow view shows all money coming in and going out:
 
 ## Payment Account Report
 
+### Check an expense payment or refund
+
+1. In **Business Locations → Edit**, check that the actual payment method is enabled and mapped to an open payment account for the expense location.
+2. Save the expense payment or refund. An explicitly chosen account takes priority. When none was supplied, the enabled method’s valid default is used. Check for a debit on a payment or a credit on a refund.
+3. In **Payment Account Report**, select the date range and **Not Linked**. Review older entries before using **Link Account** or **Link Default**. A missing or closed mapping needs attention. Changing the default alone does not backfill past payments.
+
 For a detailed breakdown of account activity:
 
 1. Go to **Payment Accounts → Payment Account Report**.

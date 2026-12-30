@@ -96,6 +96,12 @@ Controls how products behave in the system.
 
 ## Tab 4: Contact
 
+### Enable invoice discounts for a location
+
+Select the business location, check **Enable Ledger Discount 3** and save. The default label is **Invoice Discount**. A custom label changes the wording on the contact ledger. With **Calculate Discount on New Cost** enabled, each new discount uses the amount left after earlier Ledger Discount 3 discounts on the same lines.
+
+**Recalculate Ledger Discount 3** reviews supplier allocations only. Use the saved settings for the intended location. See the Contacts guide for preview, confirmation and reindexing.
+
 Settings related to customers and suppliers.
 
 | Setting | What It Does |
@@ -109,6 +115,37 @@ Settings related to customers and suppliers.
 ---
 
 ## Tab 5: Sale
+
+### Enable held discounts and the report
+
+1. Sign in with **Access business settings** and open **Settings → Business Settings**.
+2. Under **Location-based Settings**, choose the **Business Location** if the selector appears.
+3. Open **Sale**. If only POS sales are enabled, open **POS** instead.
+4. Tick **Enable Held Discounts and Report** and click **Update Settings**. The checkbox starts unchecked for every location. Repeat for each location whose sales should count.
+5. With **Add/Edit/Delete Discount**, open **Sales → Held Discounts** (or **POS → Held Discounts** for POS-only businesses). With **View Discounts Report**, open **Reports → Sales Reports → Held Discount Report**.
+
+Discount schedules are shared across the business. Both report tabs count sales only from enabled locations you can view. To exclude a location, clear the checkbox and click **Update Settings**. When you have no enabled location for a page, its menu entry disappears and direct links are blocked. Saved schedules, invoices and regular discounts stay unchanged.
+
+### Start a commission agent dropdown at None
+
+1. Open **Business Settings**, select the business location and go to **Sale**.
+2. Under **Commission Agent** or **Commission Agent 2**, choose **Select from user's list** or **Select from commission agent's list**.
+3. Tick **Default None** independently for either or both fields. Click **Update Settings**.
+4. Open a new POS bill, direct sale, quotation or sales order for that location. Each checked dropdown starts at **None**, even when a personal default exists. Clear the checkbox and save to restore the usual default.
+
+For direct sale returns, also tick **Enable Direct Sale Return** and click **Update Settings**. In **Sale Returns List → Add**, choose **Business Location** before selecting agents. Each checked dropdown starts at **None** for that location.
+
+Sell Edit, POS edit and direct sale return edits use the location saved on the transaction. For each checked dropdown, an unassigned field shows **None** and an assigned field keeps the saved agent.
+
+**Logged in user** assigns the operator automatically and has no dropdown. **Disable** hides the field. If an agent is required, users must be able to select one before saving. Avoid combining a required, read-only agent with **Default None**.
+
+### Round the final amount
+
+1. Choose the location and open the **Sales** tab. In **Amount rounding method**, select **None**, **Nearest**, **Up** or **Down**.
+2. Choose **0.05**, **0.10**, **0.25**, **0.50**, **1.00**, **10** or **100** as the increment. **None** leaves the amount unchanged regardless of this selection.
+3. Save and check a new sale at that location. Rounding applies after discounts, tax and shipping. Changing the location loads its own rule.
+
+For a bill of 12.30 with a 0.50 increment, **Nearest** and **Up** give 12.50 with a +0.20 adjustment. **Down** gives 12.00 with a −0.30 adjustment. An exact multiple such as 12.50 stays unchanged.
 
 Controls how sales work.
 
@@ -136,6 +173,8 @@ In **Business Settings → Sale**, select a location and save that location's **
 ---
 
 ## Tab 6: POS Sale
+
+For **Big Buttons**, use **Force Enter Customer on Each Sale** to require a fresh selection. Set **Draft Custom Label** beside **Disable Draft** to rename the action. Clear the label to restore **Draft**. Check **Is Tax Inclusive on POS?** at each location where product tax type **None** should follow inclusive pricing.
 
 Settings specific to the POS (Point of Sale) screen.
 

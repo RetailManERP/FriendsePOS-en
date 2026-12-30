@@ -19,11 +19,32 @@ Sales are how your business earns money. {application_name} gives you two ways t
 
 The POS screen is designed for fast, face-to-face sales — like at a shop counter or restaurant.
 
+### Start POS bills with no commission agent selected
+
+1. In **Business Settings → Sale**, choose the register location. For **Commission Agent** or **Commission Agent 2**, choose a selectable list, tick **Default None** and click **Update Settings**.
+2. Reopen POS. Each checked dropdown shows **None** beneath its label. Choose an agent for the current bill or leave it unassigned if optional.
+3. After checkout, the next bill starts with the location's defaults. If **Default None** is off, the empty dropdown displays its usual prompt.
+
+### Check commission agents when editing a POS bill
+
+Open the bill in POS edit. If **Default None** is enabled for an agent dropdown at the bill's location, it shows the saved agent or **None** if unassigned. You can select **None** to clear an optional, editable assignment. Required fields need an agent before you save.
+
+### Edit a POS bill without duplicate product rows
+
+Before starting, sign in with an account allowed to edit POS sales.
+
+1. Open **Sales List** and select **Actions → Edit** for the POS bill.
+2. Check each saved product and quantity in the cart before making changes.
+
+Each saved sale line appears once, even if the location has duplicate stock-detail records for that product variation. The quantity comes from the saved invoice line.
+
 ### Save a sale for later
 
 On the Big Buttons screen, tap **Draft** beside **Sales** in the bottom bar. With items in the cart, this saves the sale for later. With an empty cart, it opens recent transactions so you can select a saved draft if your role allows it.
 
 To change the name, select your location in **Business Settings → POS**. Enter a **Draft Custom Label** beside **Disable Draft**, then save. Leave the field blank to restore **Draft**. The new wording appears on buttons, lists, reports and default print headings. Custom invoice headings keep their own text.
+
+When you reopen a draft, check the customer, quantities and payment controls in the Big Buttons cart. **EXIT** takes you to the POS list. Save the draft first if you need it later. Use **Logout** to sign out.
 
 ### Keep the customer display on a second monitor
 
@@ -33,6 +54,53 @@ To change the name, select your location in **Business Settings → POS**. Enter
 4. Drag the customer window to its preferred position on the second monitor. Open the POS again in the same browser profile to reuse that position.
 
 Each till saves the position locally for this business. Drag the window again to change it. Width and height still follow the POS settings. If the second monitor is disconnected, reconnect it and reopen the POS to use the saved position again.
+
+### Scan a regular SKU that starts with the scale prefix
+
+Enter the full code in the SKU field and press **Enter**. When the scale prefix is **22**, the POS first looks for an exact SKU. A normal SKU such as **221234** can therefore sell normally. Entering **22** by itself should only sell an item whose exact SKU is **22**. The scale reader receives a longer matching code only when the regular lookup fails.
+
+The combined product search on POS and **Add Sale** follows the same rule for numeric scale scans when SKU search is enabled. Select a suggestion explicitly when searching by partial name. If the missing-item warning appears, click **OK** and rescan any items passed through while it was open.
+
+### Check the displayed customer and unit price
+
+A business customer can have a **Business Name** and no personal name. Check that name in the customer field when starting or editing a sale, including a default walk-in customer. If prompted, search by business name and select the matching account.
+
+When **Is Tax Inclusive on POS?** is on at the selected location, **None** on the product lets the location determine how to show the price. For example, if one unit costs 1.90 including 0.32 tax, the unit price and subtotal can both show 1.90. The tax is already included. A customer with the inclusive option unticked does not switch off this location setting. Check explicit product tax types separately.
+
+### Print a receipt from the browser
+
+1. On the till, open **Hardware Setup → Printers**, choose **Browser based** for **Receipt printer** and save.
+2. Check that receipt printing is enabled for the sale. Finalize using a checkout option that requests a receipt. The browser can show print preview without a connected Windows Hardware Service.
+3. If no preview appears, check whether you chose a save-only action, suspended the sale or used a separate payment or printer workflow. Look up the saved invoice and reprint it if needed. Avoid entering the sale twice.
+
+### Complete an equal-value exchange
+
+1. If your user account allows negative quantities for returns, add the replacement and the returned product as separate lines. For example, enter **1 × 550.00** for the replacement and **−1 × 550.00** for the return.
+2. Verify both lines and check **Total Receivable** after tax, discounts and any charges. A total quantity of zero alone does not mean the prices match.
+3. When the amount due is **0.00**, tap **Cash** to finalize. Alternatively, open **Multiple Pay**, leave all payments at **0.00** and select **Save** or **Save and print**.
+
+The invoice is settled with no payment or change, even for a customer with a zero credit limit. If the replacement costs more, collect the difference for that customer.
+
+### Save a sale with valid product quantities
+
+1. On **Add Sale** or **POS Sale**, check each **Quantity** field before finalizing.
+2. Enter a nonzero quantity for each product row, or remove a row that should not be included.
+3. For a return or exchange, enter a negative quantity when your account allows it.
+
+The final sale is rejected with the row number if any product quantity is zero. The same check applies when editing a sale.
+
+### Finalize a sale for a customer with a zero credit limit
+
+A **0.00** credit limit requires full net payment on the final invoice. A blank limit leaves the customer unrestricted by this setting. For a bill of 100, a payment of 120 with 20 change counts as 100. A payment of 80 leaves 20 to collect.
+
+| Workflow | Check before finalizing |
+| --- | --- |
+| POS or direct sale, new or edited | Check the total after discounts, taxes and rounding. Combine saved and new payments and subtract change. If payment entry is restricted, ask an authorized cashier to record the balance. |
+| Draft or quotation | Quick conversion checks existing payments. If blocked, open the document for editing, record full payment and finalize. A zero-total invoice needs no payment. |
+| Sales order | Use **Add Sale** with the same customer. Confirm the quantities being invoiced now and check payments actually recorded against this invoice. |
+| Suspended POS sale | Resume the held bill and check payments again, even if you only changed payment details. Clear any shortfall before releasing the sale. |
+
+For a **Dojo** card payment, wait for confirmation before changing the cart. If capture succeeds and saving fails, verify the terminal transaction and sale record before retrying. Avoid charging the customer again. A decline, cancellation or timeout does not complete checkout.
 
 ### How to Make a POS Sale
 
@@ -113,12 +181,9 @@ Speed up your work with these shortcuts:
 If a customer needs to step away:
 
 1. During a sale, click **Suspend** (or press `F5`).
-2. The sale is saved as a draft.
-3. To resume, go to **POS Sale → List Drafts**.
-4. Click **Resume** on the suspended sale.
-5. Continue where you left off.
-
-📸 *[Screenshot: The Drafts list with the Resume button]*
+2. To continue a held bill, open **View Suspended Sales** from the POS menu.
+3. Choose the suspended sale and review the cart and recorded payments.
+4. Collect any remaining payment required by the customer’s credit limit and finalize.
 
 ---
 
@@ -159,6 +224,29 @@ The details modal shows the invoice, customer, products, totals, and payment sta
 ## Part 2: Direct Sales — Detailed Sales
 
 The direct sale form gives you more control for invoices, shipments, and detailed transactions.
+
+### Check the location before entering items
+
+Start **Add Sale** and check the signed-in user’s default location. If it is unavailable, the form can select an eligible register location or the first permitted location. Confirm the branch and its prices before entering items. A copied invoice uses the source location.
+
+### Save an equal-value exchange on Add Sale or Edit Sale
+
+1. Open **Add Sale** or choose **Edit** on the invoice in **Sales List**. Check the customer and location. Your user account must allow negative quantities for returns.
+2. Enter the replacement as **+1** and the return as **−1** on separate rows. At 550.00 each, the line amounts are 550.00 and −550.00.
+3. Check **Total Payable** after all charges and discounts. If it is **0.00** and there are no existing payments, leave payment at **0.00**, choose **Final** and click **Save**. The invoice is settled and both rows remain on it.
+
+When editing an invoice that already has payments, review those payments separately. If the new item costs more, a customer with a zero credit limit must pay the difference.
+
+### Reuse products from a previous invoice
+
+1. In **Sales List**, hover over the customer name to check the customer ID. Open the intended invoice’s **Actions → Download Excel**.
+2. In **Add Sale**, choose the location and customer, then **Import Products**. Select the downloaded .xls file. It uses the same columns as the sale import template.
+3. Check SKUs, base-unit quantities, prices and percentage discounts. Keep leading zeros in SKUs. Free units appear on separate zero-price rows. A fixed or combined discount can appear as a reduced price with zero extra discount. Avoid applying it twice.
+4. Verify taxes, invoice-wide discounts and payments before saving. The file supplies product lines only. Saving creates a new invoice with its own number. If the import rejects a price or discount, check permissions and the maximum discount allowed.
+
+### Check tax on large quantities
+
+For a price of 1,725.00 before tax and an 18% rate, unit tax is 310.50. For 1,286 units, the pre-tax amount is 2,218,350.00, tax is 399,303.00 and the inclusive value is 2,617,653.00. Use the fractional unit tax even when the screen displays whole amounts. On a **Classic** receipt with the pre-tax column enabled, read **Amount** before **Sales Tax Rate**. Check any invoice-level percentage tax after invoice discount.
 
 ### How to Create a Direct Sale
 
@@ -250,7 +338,13 @@ Users who can create Direct Sales or Sales Orders can save and reset their own d
 | Is Tax Inclusive? | Checkbox | Restores whether sale prices include tax. |
 | Status | Dropdown | Restores the selected sale status on forms where the status can be chosen. |
 | Sub-Status | Dropdown | Restores the selected sub-status when the feature is enabled. |
-| Agent 1 and Agent 2 | Dropdowns | Restore the selected sales agents when available. |
+| Agent 1 and Agent 2 | Dropdowns | Restore available agents unless **Default None** is enabled for that field at the location. |
+
+When **Default None** is enabled under **Business Settings → Sale**, the corresponding dropdown starts at **None** on a new direct sale, quotation or sales order. Select an agent if required. A copied document keeps its available agents, and editing a sale keeps its assigned agents. Clearing **Default None** restores your saved preference.
+
+#### Check commission agents on Sell Edit
+
+Open **Sales List → Actions → Edit**. Each commission agent dropdown uses the sale's location settings. When **Default None** is checked, an unassigned field shows **None**. With it off, an unassigned first agent defaults to the signed-in user and the second stays unassigned. Saved agents remain selected in either case. Choose an agent for each required field before saving.
 
 #### Business Logic / Workflow
 Defaults are saved per user and applied when a new Direct Sale form is loaded. The Customer field is intentionally excluded so each sale can use the customer selected for that transaction. An agent choice that is no longer available is ignored by the form. The active register and Business Location continue to control the sale location.
@@ -310,14 +404,13 @@ A quotation is a price estimate you give to a customer before they decide to buy
 
 Opening the form leaves the Quotations List as it was. The copy starts with the usual new-quotation date. Attach files for the new quotation if needed.
 
-### How to Convert a Quotation to a Sale
+### Convert a draft or quotation to a final sale
 
-1. Go to **Sale → List Quotations**.
-2. Find the quotation and click **Actions → Convert to Sale**.
-3. Review and adjust if needed.
-4. Click **Save** to finalise the sale.
+1. Open **Drafts List** or **Quotations List** and check the saved document. For an equal exchange, verify both line amounts and the final total. For example, +550.00 and −550.00 give 0.00 when there are no other charges.
+2. Choose **Actions → Convert to invoice** and confirm. This action must be enabled and available to your role. For a POS draft, open a register first.
+3. Find the final invoice in **Sales List**. A zero-total exchange with no previous payments shows **Paid**, with 0.00 paid and 0.00 due. Both product lines remain on the invoice.
 
-📸 *[Screenshot: The quotation list with Actions → Convert to Sale option]*
+Quick conversion uses saved payments and does not collect a new payment. If the saved total disagrees with the line amounts, open the document and review the quantities, prices, discounts and charges before saving again. For a customer with a zero credit limit, collect any outstanding difference when finalizing through the edit form.
 
 ---
 
@@ -327,13 +420,22 @@ Sales orders track confirmed orders that haven't been delivered yet.
 
 1. Go to **Sale → Sales Orders** to view all orders.
 2. Click **Add Sale** and set the sale type to **Sales Order**.
-3. Once you deliver the products, mark the order as **Completed**.
+3. To invoice the items, open **Add Sale** for the same customer, select the order and verify the quantities and payment required for this invoice.
 
 📸 *[Screenshot: The Sales Orders list with status indicators]*
 
 ---
 
 ## Sell Returns & Refunds
+
+### View payment details on sale returns
+
+1. With permission to view the return, open **Sales → Sale Returns List** and select **Actions → View**.
+2. Below the products, check **Payment info** for the date, transaction number, location, amount, payment mode and payment note. Scroll horizontally to see all columns.
+3. Compare **Return Total**, **Total paid** and **Total remaining**. A fully settled return shows 0.00 remaining. If the original sale shares the payment reference, only the return allocation appears here.
+4. Review **Sale note** and **Staff note** above **Activities**. These notes belong to the return.
+
+For a business customer, verify the **Business Name** on the new or edited return. Check the same name when viewing the saved return and in the print preview.
 
 When a customer returns a product:
 
@@ -357,6 +459,14 @@ When choosing a customer on a return form, search results display the customer's
 
 In **Sale Returns**, click **Add** to start a direct return. Select the customer and return location, enter the returned quantities, and save. Available stock updates immediately at that location. Editing a saved return applies the difference between the old and new quantities. Open or reload **Products → Stock Quantity Report** to check the updated quantities.
 
+### Commission agents on direct sale returns
+
+1. In **Business Settings → Sale**, select the location and tick **Enable Direct Sale Return**. For **Commission Agent** or **Commission Agent 2**, choose **Select from user's list** or **Select from commission agent's list**. Tick **Default None** for each dropdown that should start empty and click **Update Settings**.
+2. With access to direct returns, open **Sale Returns List → Add**. Choose **Business Location** first. Changing to a location with different agent settings reloads the dropdowns. Each checked field starts at **None**. Choose an agent for each required field before saving.
+3. To edit a direct return, choose **Actions → Edit** in **Sale Returns List**. Saved agents remain selected. An unassigned field with **Default None** checked shows **None**. To clear an optional assignment, choose **None** and save.
+
+Returns opened from an original sale keep the invoice's agents.
+
 ### Return scheme items
 
 1. In **Business Settings → Sale**, enable **Enable Scheme Quantity** for the location. In the user's security role, grant **Enable Scheme Quantity Column** and allow the user to edit it.
@@ -375,6 +485,14 @@ In **Product Stock History**, look for separate **Sale Scheme** and **Return Sch
 
 Sale payments are uploaded with their sale so a locally paid invoice can remain **Paid** in the cloud. After sale synchronization, new and existing invoice payments are reconciled against the cloud invoice and the cloud status is checked before local rows are marked synced. Confirm the status in the cloud Sales list after synchronization completes. If it remains **Due**, check the sync result for the failed invoice.
 
+### Reconcile a workstation with the cloud
+
+- **Products** — Run **Download Synchronization → Products → Sync**. Wait for the check for older missing products as well as recent changes. Compare matching filters and specific SKUs.
+- **Sales** — Run **Upload Synchronization → Sales → Sync**. The first manual check may take longer while it verifies older rounded or discounted bills in batches. Compare totals, net payments, balance and payment status for the same workstation and dates. Check pending invoices before retrying. Update the cloud Connector if prompted.
+- **Returns** — Upload the original sale first. Retry **Sale Returns → Sync** separately and check its own last-sync time. Review conflicting totals and refunds before retrying.
+- **Other transactions** — Automatic sync and **Sync All** include sales, sale returns, purchases and expenses for authorized users. Recent returns may wait for the next automatic run.
+- **Register closes** — A pending close can appear alongside a successful sales upload. Check the reported register ID and the cloud Connector before retrying. Confirm uploaded sales in the cloud first.
+
 For a table order, check the **Table** column in the cloud Sales or POS list after uploading. If a matching workstation invoice was uploaded with a blank table, retry the upload to restore its table when the sale qualifies for retry.
 
 ---
@@ -383,6 +501,32 @@ For a table order, check the **Table** column in the cloud Sales or POS list aft
 
 ### Per-Item Discount
 - While creating a sale, click the **Discount** field next to any product and enter a percentage or fixed amount.
+
+### Limit per-item discounts by user
+
+Set **Allow Discount Percent on Sales** on each user who needs a per-item discount limit. The same percentage cap applies whether the row's **Discount** field uses **%** or the currency option.
+
+**Prerequisites:** Your account needs permission to update users. The cashier needs permission to edit inline product discounts on the sale form.
+
+1. Open **User Management → Users** and choose **Actions → Edit** for the user.
+2. Enter the maximum in **Allow Discount Percent on Sales** and save the user. Leave it blank when the user should have no limit.
+3. On **Add Sale**, **Edit Sale**, or POS create/edit, enter a row discount as a percentage or fixed currency amount.
+4. For a fixed amount, keep it at or below the allowed percentage of that product's **Unit Price**. For example, a 10% limit on a 30.00 unit price permits 3.00. A higher value shows a validation message and is rejected when saving.
+
+The server checks the same cap when the sale is submitted, including edits.
+
+### Limit Bill Discount by user
+
+Users with a value in **Allow Discount Percent on Sales** have the same percentage cap for **Bill Discount** in Sell and POS. When **Bill Discount 2** is enabled in Sell, its amount shares the cap with the first bill discount.
+
+**Prerequisites:** Your account needs permission to edit the user. The cashier needs permission to edit invoice discounts in POS or access to the bill discount fields in Sell.
+
+1. Open **User Management → Users** and choose **Actions → Edit** for the user.
+2. Enter the maximum in **Allow Discount Percent on Sales** and click **Update**. Leave the field blank to remove the limit.
+3. On **Add Sale**, **Edit Sale**, POS create or POS edit, open **Bill Discount** and choose **Percentage** or **Fixed**.
+4. Keep the discount within the same cap in either mode. For a product subtotal of 30.00 and a 10% limit, up to 3.00 is allowed. The form displays the currency value with the limit.
+
+The save check uses the product subtotal after product discounts. A higher bill discount is rejected when the sale is submitted.
 
 ### Apply a Discount to All Products in Sell
 1. On the Add Sale or Edit Sale page, click the **Discount** column heading above the product list.

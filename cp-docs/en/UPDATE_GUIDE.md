@@ -63,6 +63,16 @@ It may show a 404 page or no longer be available. This is expected after the upd
 
 ---
 
+## Customer Ledger Discount 3
+
+Complete the application update, including the new table for customer invoice discount lines, before using customer Ledger Discount 3. Stock reindexing does not create this table. The **Recalculate Ledger Discount 3** preview covers supplier cost allocations only.
+
+## Encoded installations
+
+When updating an encoded installation, use the build for your authorized domain. Check that the main site and each configured shop subdomain open after the update.
+
+For the linked record fix, install the application and module files from the same release for your PHP version. Sign in and reopen an existing record with linked details, such as a product note. The original links should work without importing data again.
+
 ## Additional Steps For API Or Connector Module
 
 If your installation uses an API, Connector, or integration module, review that module after updating:

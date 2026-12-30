@@ -42,6 +42,14 @@ Every business has costs beyond buying stock — rent, utilities, salaries, tran
 
 ## How to View and Edit Expenses
 
+### Review expense payments and balances
+
+With access to **Expenses → List Expenses**, choose **Actions → View** for an expense or expense refund. **Payment info** shows the date, reference, location, amount, method and note for each payment. If a payment has no location, the expense location appears instead.
+
+Check **Total paid** and **Total remaining** beside the table. Reversals reduce the paid total. A fully paid expense shows zero remaining.
+
+### Find and edit an expense
+
 1. Go to **Expenses → List Expenses**.
 2. You'll see all your expenses with:
    - Date, category, reference number, amount, and payment status

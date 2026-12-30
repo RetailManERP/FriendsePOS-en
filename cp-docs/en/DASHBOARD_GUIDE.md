@@ -88,6 +88,10 @@ This section shows your outstanding payments to suppliers:
 
 ---
 
+### Reconcile sales after an invoice cancellation
+
+Refresh the dashboard and compare **Total Sales**, **Invoice Due** and charts for the same locations and dates as the sales report. An FBR digital invoice marked **Invoice Canceled** can still be found in Sales List while being excluded from those totals.
+
 ## How to Change the Dashboard Date Range
 
 1. Look at the top of the Dashboard for the **date range selector**.

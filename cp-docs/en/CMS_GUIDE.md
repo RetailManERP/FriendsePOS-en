@@ -141,6 +141,17 @@ Every blog post automatically tracks **view count** when visitors read it. Use t
 - Double down on topics that attract traffic
 - Repurpose high-performing blogs into other formats
 
+CMS page and blog view counts are optional analytics. If the database is in read-only mode, visitors can still open public CMS pages, but view counts will not update until database writes are available again.
+
+### Open public CMS pages while the database is read-only
+
+**Prerequisite:** The public CMS content is configured, and the database accepts reads but is running in read-only mode.
+
+1. Open the public website home page or another public CMS page.
+2. Confirm the page content is visible.
+
+**Expected result:** The page opens without a server error. Its view count does not change until database writes are available again.
+
 ---
 
 ## Testimonials & Social Proof

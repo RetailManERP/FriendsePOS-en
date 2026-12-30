@@ -42,6 +42,10 @@ Manage your team beyond basic user accounts. Includes:
 - **Messages** — Internal messaging between staff
 - **Knowledge Base** — Company wiki for internal documentation
 
+#### Check attendance by shift
+
+With access to all attendance, open **Attendance → Attendance by shift**. Choose a date when at least one employee clocked in against a shift. The **Present** column lists employees who clocked in. **Absent** lists the other employees whose shift assignment dates cover that day. If the list is incomplete, check **Shifts → Assign Users** and verify the assignment dates.
+
 📸 *[Screenshot: The Essentials & HRM module dashboard]*
 
 ---
@@ -119,6 +123,8 @@ If the WooCommerce dashboard shows **Connection failed**, you can still review l
 Open **WooCommerce → Sync Log** to inspect a failed order sync. The last successful sync date stays in place until a run completes. An administrator can recover missing orders with `php artisan pos:WooCommerceSyncOrder <business_id> --from=YYYY-MM-DD`. The date follows the business timezone, and recovery skips orders already linked to a sale or draft.
 
 📸 *[Screenshot: E-Commerce sync settings showing WooCommerce connection]*
+
+When reviewing synchronization or recovery, compare order numbers near both ends of the selected period with WooCommerce. Retry the affected period if a time zone offset previously caused orders to be missed.
 
 ---
 

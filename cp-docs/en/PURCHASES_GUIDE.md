@@ -113,6 +113,13 @@ Purchase requisitions are internal requests for stock — useful when a team mem
 
 ## Purchase Returns
 
+### View payment details on purchase returns
+
+1. With purchase viewing permission, open **Purchase Returns List** and choose **Actions → View** for a return.
+2. Review **Payment info** for payment dates, references, locations, amounts and methods. **No payments found** appears when the return has no payments. Payments on the original purchase stay separate.
+3. Compare **Total paid** and **Total remaining** with **Return Total**. A fully settled return shows zero remaining. A payment reversal reduces the paid amount.
+4. Check **Additional Notes** and **Activities** for more context.
+
 If products from a supplier are damaged, wrong, or defective, you can return them:
 
 1. Go to **Purchases → List Purchase Returns** (or find the purchase and go to **Actions → Return**).

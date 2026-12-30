@@ -16,6 +16,8 @@ Controlling who can access your system — and what they're allowed to do — is
 
 ## Understanding Users, Roles, and Permissions
 
+The business owner receives standard business-admin permissions even when no role is assigned. This includes permissions shown in **User Management → Roles**, such as editing product discounts from POS. Business administrators can also edit inline discounts for products marked **Disable Discount**. Superadmin-only access is still restricted. Other users need a role with the required permission and remain subject to product discount settings.
+
 | Term | What It Means |
 |---|---|
 | **User** | A person who logs in to {application_name} (e.g., a cashier, manager, or admin) |
@@ -28,6 +30,14 @@ Think of it this way:
 - You assign a **Role** to each **User** (so they get the right access)
 
 ---
+
+## Workstation login
+
+1. If the workstation incorrectly reported an active business as inactive, have the administrator install the updated workstation build.
+2. Confirm that the business is active. Under **User Management → Users**, open the account and check that **Is active ?** and **Allow login** are selected.
+3. On the workstation, enter your **Username** and **Password** and select **Login**.
+
+The application opens your assigned start page. If the warning persists, ask the administrator to verify that the account belongs to the correct business on that workstation. Location renewal is a separate check.
 
 ## How to Add a New User
 
@@ -197,6 +207,16 @@ When creating a sale, you can select a commission agent. Their commission is cal
 ---
 
 ## User Settings (Personal Preferences)
+
+### Choose the default location for direct sales
+
+In **Users → Settings → Interface**, select the intended user’s **Default Location** and save. Open **Add Sale** as that user. The saved branch must be permitted and licensed. If a warning appears, verify their branch access and subscription coverage. Check the displayed alternative before entering items.
+
+### Keep a personal column layout
+
+Open **Profile → Column Visibility**, check the label on each option and select the columns to hide. Save and reopen the relevant list, including the POS list. Clear a hide option and save to restore that column. Other user settings preserve these choices. A column may also require an enabled business feature.
+
+When downloading users to a workstation, an omitted cloud layout preserves local preferences. An explicit cloud layout can change them. Staff without login access can download without a role. For users who sign in, verify a valid role in the same business and retry any rejected records.
 
 Each user can adjust their own settings:
 

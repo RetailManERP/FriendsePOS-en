@@ -55,14 +55,27 @@ For 3rd Schedule sales, enter the product's **RRP Price** in the FBR Digital Inv
 
 ### Selling Price Groups
 
-Selling Price Groups let you keep a fixed price for a customer group or calculate a group price as a percentage increase or decrease from the product's default selling price. Percentage-based prices use the variation's default selling price including tax and update automatically when that default changes.
+Selling Price Groups can use a fixed price per product or calculate a price for every product variation. The percentage rules calculate from the variation's default selling price including tax. The purchase-based rules calculate from the latest received purchase price including tax and use the variation's default purchase price when no received purchase is available.
 
-1. Open **Selling Price Groups** and add or edit a group.
-2. Choose **Fixed Price**, **Increase by %**, or **Decrease by %**.
-3. For a percentage rule, enter the adjustment percentage. A decrease must be less than 100%.
-4. Save the group. Calculated group prices are used in product views, POS, and purchase entry wherever that group is selected.
+#### Prerequisites
 
-On a purchase create/edit form, group prices can be displayed in the product rows. Use the **Unit Cost** column heading to choose a selling price group and apply available prices to the purchase rows.
+- Have permission to add or edit selling price groups.
+- For a purchase-based rule, a received purchase price should exist for the product variation. If it does not, the default purchase price is used.
+- A decrease percentage must be below 100%.
+
+#### Set a purchase-based group price
+
+1. Open **Products → Selling Price Groups**.
+2. Select **Add** or **Edit**.
+3. Under **Group pricing rule**, choose **Increase Default/Last Purchase price by %** or **Decrease Default/Last Purchase price by %**.
+4. Enter the adjustment in **Percentage**.
+5. Select **Save** or **Update**.
+
+#### Expected result
+
+The calculated tax-inclusive group price is available on product pricing, **Add Sale** and **POS** wherever the selling price group is selected. The selling price group export includes the calculated value. Purchase-based values are read-only on purchase entry. Fixed group prices continue to be set per product.
+
+On a purchase create/edit form, use the **Unit Cost** column heading to choose a selling price group and apply available group prices to purchase rows.
 
 ### Product Type
 
@@ -124,6 +137,16 @@ Use the **Supplier** report filter to show products assigned to that supplier as
 
 To check printer assignments, open **Report Filters** and choose a **KOT Printer Name**. Products assigned to the selected printer appear whether it is their only printer or one of several. Choose **All** to clear the filter. The same selection applies to the **Stock Report** tab and its Excel export.
 
+### Compare stock and selling prices
+
+- Under **Report Filters → Business Location**, choose **All** for the permitted list, **None** for unassigned products or a specific shop or warehouse. Wait for the result count to refresh. Compare a warehouse’s on-hand quantity with the same warehouse in Stock Summary.
+- Search for the exact SKU. When a single product has duplicate active variations with the same SKU, the list and Edit use the first active match for price. Stock can include quantities from all copies. Check whether you are comparing prices including or excluding tax.
+- If there are no selling price groups, the **Price Group** column, **Group Selling Price** filter and **Inclusive On Group Price** tax choice are hidden. Check your column settings if groups exist and the column is still missing.
+
+### Download missing products to a workstation
+
+Open **Synchronization → Download Synchronization** and run **Products → Sync**. Wait for the check for older missing products to finish. Compare the same locations and statuses on both lists and verify a missing SKU before repeating the download.
+
 ## How to Edit a Product
 
 1. Go to **Products → List Products**.
@@ -152,7 +175,13 @@ Your role must allow you to view product stock history.
 
 ---
 
+### Check stock at another location
+
+In **Product Stock History**, select the location tab before checking quantities. A permitted branch with an expired license can still show its history. Reindexing remains limited to eligible branches, including when you choose all locations. A cancelled FBR sale should not reduce the running balance.
+
 ## How to Add Product Notes
+
+To check an existing note, open **Products → Products Note** with permission to edit notes. Select **Edit** for the note. The **Product** field shows the linked product name and SKU. You can close the form without saving if you are only checking the link.
 
 Product Notes help staff record product-specific reminders, warnings, or handling instructions without changing the product master data.
 
@@ -256,11 +285,7 @@ Notes:
 
 ### Selling Price Groups
 
-If you sell the same product at different prices for different customer types (e.g., retail vs. wholesale):
-
-1. Go to **Products → Selling Price Groups**.
-2. Create groups like "Retail", "Wholesale", "Export".
-3. Set different prices per product for each group.
+If you sell the same product at different prices for different customer types, open **Products → Selling Price Groups**. Choose a fixed price per product or use a percentage rule based on the default selling price or latest received purchase price. For purchase-based rules, the variation's default purchase price is used when no received purchase is available. See **Selling Price Groups** above for setup steps and expected results.
 
 📸 *[Screenshot: The Selling Price Groups page]*
 

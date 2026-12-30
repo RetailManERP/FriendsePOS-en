@@ -27,6 +27,14 @@ Reports are your window into how your business is performing. {application_name}
 
 ## Business & Profit Reports
 
+### Check profit after a discount, cancellation or reindex
+
+1. Set the same dates and location on both reports. Use the original sale dates for customer **Ledger Discount 3**. That discount reduces sales margin immediately and survives stock reindexing.
+2. For supplier discounts, wait for the affected product reindex to finish before comparing costs. A lower purchase cost can increase margin. Verify split purchases and returns separately. Linked returns use the original purchase cost and standalone returns use their recorded cost.
+3. Check whether an invoice is marked **Invoice Canceled**. Cancelled FBR sales and their cost allocations are excluded from **Profit / Loss**, sales analysis and product sales reports. Valid returns remain separate.
+
+A stock reindex can change cost allocations, including those for items without stock tracking. Compare the affected item histories before assuming a difference came from a new payment.
+
 ### Monthly Sales V/S Stock Closing Report
 
 Use this report to compare each stock-enabled product's daily sale quantity with its end-of-day stock quantity for every date in a selected month.
@@ -112,6 +120,38 @@ A combined view of all purchases and sales, with totals and difference calculati
 ---
 
 ## Sales Reports
+
+### Held Discount Report
+
+**Enable Held Discounts and Report** is off by default. An administrator must enable it for at least one location you can view under **Business Settings → Sale** (or **POS** for POS-only businesses) and click **Update Settings**.
+
+1. Sign in with **View Discounts Report** permission and open **Reports → Sales Reports → Held Discount Report**.
+2. Expand **Report Filters**. Choose any combination of **Business Location**, **Discount Name**, **Customer**, **Category** and **Status**. The table refreshes automatically. **All** includes only enabled locations you can view on both **Details** and **Summary**.
+3. Leave **Date Range** at **All** for each discount's full period, or choose dates and select **Apply**. Only dates shared by the selected range and the saved period count. For example, if a discount starts on 10 December and you select 1–15 December, the report counts 10–15 December, including both days. The **Start Date** and **End Date** columns still show the saved dates. **No Limit** means there is no saved end date.
+4. Select **Hide rows without activity** to keep only rows with eligible sales or returns. A row with activity can still have a zero held amount.
+5. Switch between **Details** and **Summary** with the same **Report Filters**. Each tab has its own table search. **Reset** clears the filters and both searches. Saved discounts and transactions stay unchanged.
+
+#### Review customer totals
+
+1. Select **Summary**. Find a customer by **Customer ID** or name. Customers with the same name have separate rows.
+2. Review **Invoice Count**, **Sales Amount (excl. tax)** and **Held Discount Amount**. One invoice with several matching categories counts once. When discounts overlap, each sale line contributes once to sales and each matching discount contributes its held amount. Choose **Discount Name** to isolate one discount.
+3. Check **Filtered Total** at the bottom for totals across all matching pages. To review a customer's category amounts, choose **Customer** in **Report Filters** and switch to **Details**.
+
+For example, one invoice includes 600 in a category at 5% and 400 in another at 10%. **Summary** shows one invoice, 1,000 in sales before tax and a held amount of 70.
+
+#### Review category details
+
+The report opens on **Details**, which shows one row per discount, customer and category.
+
+| Column | How to read it |
+| --- | --- |
+| **Invoice Count** | Each finalized sale counts once per matching category, even with several lines in that category. One invoice can appear in multiple categories. Returns do not add invoices. |
+| **Sales Amount (excl. tax)** | Sales after line discounts and returns, before tax and bill-wide discounts. Free quantities, drafts, suspended sales and canceled invoices are excluded. |
+| **Held Discount Amount** | Multiply the sales amount by **Discount %age**. For example, 1,000 at 5% gives 50. A 0% rate holds zero. |
+
+A positive subcategory rate takes priority over a broader category rate. Each product line contributes once per schedule. The report uses the current saved rates and dates and leaves invoices, payments and customer balances unchanged.
+
+**Deactive** schedules and those marked **Set Start Date** show zero totals. With **Add/Edit/Delete Discount** access, open **Sales → Held Discounts**, select **Edit**, set the dates and select **Update**. Use **Activate** if needed. Reopen the report to see the recalculated figures.
 
 ### All Sales Report (Sale Invoices)
 

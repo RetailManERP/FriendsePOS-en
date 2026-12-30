@@ -1,5 +1,370 @@
 # What's New - User Guide
-**Updated:** 2026-12-22
+**Updated:** 2026-12-29
+
+## Print a compact contact payment voucher - 2026-12-29
+
+Open a recorded payment from **Payments** by selecting its reference. Choose **Print** to preview the more compact transaction list and payment summary.
+
+## Print grouped payments from the Payments tab - 2026-12-29
+
+Open a contact with a split payment and select Payments. Choose Print and find the reference. One row shows the net amount and the number of transactions.
+
+## Save grouped payments from the Payments tab as PDF - 2026-12-29
+
+Open a contact with a split payment and select Payments. Choose Export to PDF and find the reference. One row shows the net amount and the number of transactions.
+
+## Export grouped payments from the Payments tab to Excel - 2026-12-29
+
+Open a contact with a split payment and select Payments. Choose Export to Excel and find the reference. One row shows the net amount and the number of transactions.
+
+## Count grouped payments once in the Payments tab - 2026-12-29
+
+Open **Payments** for a contact with a split payment. The page total includes the grouped amount once. Select **+** to inspect its allocations.
+
+## View consolidated payments on the contact ledger - 2026-12-29
+
+For a contact with a split payment, open **Ledger → Format 2**. Find the reference in **Contact Payment** below the invoices to see the net amount in one row.
+
+## Print consolidated contact payments - 2026-12-29
+
+Open Ledger for a contact with a split payment and choose Format 2. Select Print and check the Contact Payment table for one net amount per payment reference.
+
+## Save consolidated contact payments as PDF - 2026-12-29
+
+Open Ledger for a contact with a split payment and choose Format 2. Select Export to PDF and check the Contact Payment table for one net amount per payment reference.
+
+## Export consolidated contact payments to Excel - 2026-12-29
+
+Open Ledger for a contact with a split payment and choose Format 2. Select Export to Excel and check the Contact Payment table for one net amount per payment reference.
+
+## Email a ledger with consolidated contact payments - 2026-12-29
+
+For a contact with a split payment, include its date in **Ledger** and choose **Send Email → Ledger format → Format 2**. The PDF now lists the net amount in **Contact Payment** below the invoices.
+
+## Show split contact payments as one ledger row - 2026-12-29
+
+For a contact payment allocated across invoices, open **Ledger** in **Format 1** and include the payment date. Allocations with the configured payment reference on the same day at the same exchange rate appear as one net amount.
+
+## Review expense payments and balances - 2026-12-29
+
+With access to **Expenses**, open **List Expenses → Actions → View**. Check **Payment info** beside **Total paid** and **Total remaining** for an expense or refund.
+
+## View payment details on purchase returns - 2026-12-29
+
+With purchase viewing permission, open **Purchase Returns List → Actions → View**. **Payment info** lists payments for that return. Check **Total paid** and **Total remaining** to see how much is still outstanding.
+
+## View payment details on sale returns - 2026-12-29
+
+With sale return viewing permission, select **Actions → View** in **Sale Returns List**. Under **Payment info**, check the return's payments, **Total paid** and **Total remaining**. A shared payment reference shows only the amount allocated to this return.
+
+## Settle purchases against returns at zero in Contact Payment - 2026-12-29
+
+With purchase payment permission, open **Payment to Supplier** for a supplier with an outstanding purchase and matching purchase returns. Check the positive and negative **Today Pay** entries. With **Amount** and **Difference** at 0.00, choose **Save** or **Save and print**. Fully covered documents show **Paid** under one reference.
+
+## Settle sales against returns at zero in Contact Payment - 2026-12-29
+
+With permission to receive sales payments, open **Customers → Actions → Payment Receiving** for a customer with outstanding sales and returns. Check **Today Pay** for a positive sale and one or more negative returns that add up to zero. With **Amount** and **Difference** both at 0.00, select **Save** or **Save and print**. Fully settled documents show **Paid** and share one payment reference. No money changes hands.
+
+## Include Clearing Details in emailed ledgers - 2026-12-29
+
+With email configured, open a contact’s **Ledger** at a location that uses **Posting Date** or **Clearance Date** for cheques. Leave **Hide Clearing Details** clear to include pending cheques and their total in **ledger.pdf**. Tick it to omit them. If the checkbox is absent on the ledger, look in **Send Email**. Choose any of the six formats, check the recipient and select **Send**. **Hide Future Payments** remains a separate choice.
+
+## Choose any of six ledger formats for email - 2026-12-29
+
+With email configured, open a contact’s **Ledger** and set **Hide Future Payments** before selecting **Send Email**. The **Ledger format** dropdown starts with your current layout. Choose **Format 1** through **Format 6**, check the recipient and select **Send**. The PDF uses that layout without changing your saved default.
+
+## Email a contact ledger with Future Payments - 2026-12-29
+
+With email configured, open **Actions → Ledger** for a contact with future payments. Clear **Hide Future Payments** to include the table or tick it to omit it. Select **Send Email**, choose a **Ledger format**, verify the recipient and select **Send**. The attached **ledger.pdf** includes the visible table and a separate total.
+
+## Print Future Payments with a contact ledger - 2026-12-29
+
+Open **Actions → Ledger** for a contact with a future payment at a location you can access. Leave **Hide Future Payments** clear, select **Print** and choose **Portrait** or **Landscape**. The table appears once at the end. Tick the checkbox before opening a new preview to omit it.
+
+## Include Future Payments in a ledger PDF - 2026-12-29
+
+When **Future Payments** is visible on the contact’s **Ledger**, choose **Export to pdf** to include the table and its separate total. Tick **Hide Future Payments** before generating a PDF without that section.
+
+## Export Future Payments to Excel - 2026-12-29
+
+On a contact’s **Ledger**, select a **Business Location** with future payments and choose **Export to excel**. Look below the statement for the visible payment rows and their total. Tick **Hide Future Payments** first to omit the table.
+
+## Future Payments in the contact ledger - 2026-12-29
+
+With access to the contact, open **Merchants → Customers**, **Suppliers** or **Barterers** and choose **Actions → Ledger**. If a payment has a **Paid on** date after today, scroll to **Future Payments** to see it even when the ledger date range ends earlier.
+
+Select the payment number to review its details. **Hide Future Payments** collapses the table. Its total is for reference only and leaves the ledger balance unchanged.
+
+## Open CMS pages while the database is read-only - 2026-12-28
+
+**Prerequisite:** Public CMS content is configured and the database is available for reads but is in read-only mode.
+
+1. Open the public website home page or another public CMS page.
+2. Confirm its content loads normally.
+
+**Expected result:** The page opens without a server error. View counts pause until database writes are available again.
+
+## Enable held discounts by location - 2026-12-26
+
+Held discounts start **off** at every location. With **Access business settings**, open **Settings → Business Settings** and choose a **Business Location** if prompted. On **Sale**, tick **Enable Held Discounts and Report** and click **Update Settings**. If your business uses POS sales only, use the **POS** tab.
+
+Users with the corresponding permissions can then open **Held Discounts** and the **Held Discount Report**. Both **Details** and **Summary** count only enabled locations the user can view. Clear the checkbox and save to exclude a location while keeping the saved schedules.
+
+## Review held discounts by customer - 2026-12-26
+
+With **View Discounts Report** access, open **Reports → Sales Reports → Held Discount Report** and select **Summary**. Search by customer name or **Customer ID**. Each customer has one row showing **Invoice Count**, **Sales Amount (excl. tax)** and **Held Discount Amount**. **Filtered Total** includes every matching page. Select **Details** for the category breakdown with the same **Report Filters**.
+
+## Held discount actions in the main footer - 2026-12-26
+
+With **Add/Edit/Delete Discount** access, open **Sales → Held Discounts** and choose **Create Held Discount** or **Edit**. Use the main footer to **Save** a new discount or **Update** an existing one from any point in the category list. **Cancel** returns to **Held Discounts** without saving changes.
+
+## Filter the Held Discount Report - 2026-12-26
+
+With **View Discounts Report** access, open **Reports → Sales Reports → Held Discount Report** and expand **Report Filters**. Choose a **Business Location**, **Discount Name**, **Customer**, **Category** or **Status**. Apply a **Date Range** to count sales within both the selected range and each discount's saved period. The table updates as you choose filters. Select **Hide rows without activity** to keep only rows with eligible sales or returns. **Reset** clears all filters and the table search.
+
+## Set held discount dates - 2026-12-26
+
+With **Add/Edit/Delete Discount** access, go to **Sales → Held Discounts** and select **Create Held Discount** or **Edit**. Choose **Start Date** and an optional **End Date**. Both dates count. Select **Save** or **Update** to see the dates in the list. A blank end shows **No Limit**. For an older discount marked **Set Start Date**, choose the first day of sales to include and select **Update**.
+
+## Review held discount sales - 2026-12-26
+
+With **View Discounts Report** access, open **Reports → Sales Reports → Held Discount Report**. Search for a customer to see **Invoice Count**, **Sales Amount (excl. tax)** and **Held Discount Amount** for each category. Active schedules count finalized invoices from permitted locations. A 5% rate on 1,000 in eligible sales gives a held amount of 50. This amount is for review only and leaves the customer's balance unchanged.
+
+## Open held discount forms - 2026-12-26
+
+If you saw a server error, reopen **Sales → Held Discounts** with **Add/Edit/Delete Discount** access. Choose **Create Held Discount** to start with 0% for each category or **Edit** to see the saved customers and percentages.
+
+## Create and manage held discounts - 2026-12-26
+
+With **Add/Edit/Delete Discount** permission, open **Sales → Held Discounts** and select **Create Held Discount**. Enter the **Discount name**, select one or more **Customers**, then set category values in **Discount %age**. Select **Save**. Edit a record to update its values; use **Deactive** or **Activate** and **Delete** from the index. Held discount percentages are stored for reference and do not apply to current or existing sales.
+
+## Review held discount values - 2026-12-26
+
+With **View Discounts Report** permission, open **Reports → Sales Reports → Held Discount Report** to review the saved customer, product category, percentage and status. The report does not change or apply values to a sale.
+
+## Purchase-based Selling Price Group rules - 2026-12-24
+
+Open **Products → Selling Price Groups**, then select **Add** or **Edit**. Under **Group pricing rule**, choose **Increase Default/Last Purchase price by %** or **Decrease Default/Last Purchase price by %**, enter **Percentage**, and save the group. A decrease must be below 100%. The latest received purchase price including tax is used for each variation. When there is no received purchase, its default purchase price is used. **Add Sale**, **POS**, product pricing and the selling price group export show the calculated group price.
+
+## Use calculated purchase-based group prices - 2026-12-24
+
+After saving a purchase-based group, select it in product pricing, **Add Sale** or **POS** to use the calculated price for each variation. On purchase entry, select the group in the **Unit Cost** column heading to view and apply the calculated group price. Purchase-based values appear as calculated prices instead of editable fixed price fields.
+
+## User limit for Bill Discount - 2026-12-24
+
+With permission to update users, edit the user under **User Management → Users → Actions → Edit** and set **Allow Discount Percent on Sales**. On Add Sale, Edit Sale, POS create or POS edit, use the **Bill Discount** field. Percentage and fixed currency values share the cap. With a 10% limit on a 30.00 product subtotal, the fixed discount can be up to 3.00. The form shows the currency amount and blocks a higher value when updated or saved.
+
+## User discount limit for fixed inline discounts - 2026-12-24
+
+Set **Allow Discount Percent on Sales** on the user record. The same limit now applies to **Discount** amounts entered as a percentage or a fixed currency amount on Add Sale, Edit Sale, POS create and POS edit. For example, a user with a 10% limit can discount a 30.00 unit price by up to 3.00 using the currency option. Saving a larger amount is blocked.
+
+## Block zero-quantity sale lines - 2026-12-24
+
+Before finalizing from **Add Sale** or **POS Sale**, check every **Quantity** field. Enter a nonzero quantity or remove the row. The same check applies when editing a sale. Permitted negative quantities remain available for returns and exchanges.
+
+## Duplicate product rows when editing a POS bill - 2026-12-24
+
+Sign in with an account allowed to edit POS sales. From **Sales List**, choose **Actions → Edit** on a POS bill. Each saved sale line appears once, even when duplicate stock-detail records exist for its variation and location. The invoice quantity is loaded from the saved sale line.
+
+## Business owner access to role permissions - 2026-12-23
+
+Sign in with the business-owner account to use the standard business-admin features listed under **User Management → Roles**, even if no role is assigned to that account. In POS, the product discount amount and type controls are editable, including for products marked **Disable Discount**. Cashier and other user access still follows assigned permissions and product settings.
+
+## Commission agents on new direct sale returns - 2026-12-23
+
+With **Enable Direct Sale Return** checked, configure **Default None** separately for **Commission Agent** and **Commission Agent 2** in **Business Settings → Sale**. Click **Update Settings**. In **Sale Returns List → Add**, choose the return location. Each checked dropdown starts at **None**. Select an agent if required.
+
+## Commission agents on direct sale return edits - 2026-12-23
+
+In **Sale Returns List**, choose **Actions → Edit** on a direct return. Saved agents stay selected. Each unassigned dropdown shows **None** when its **Default None** setting is checked at the return's location. Select any required agents before saving.
+
+## Commission agents on Sell Edit - 2026-12-23
+
+When you edit a sale from **Sales List**, each commission agent dropdown uses its own **Default None** setting under **Business Settings → Sale** for that location. Checked fields show **None** when unassigned. Saved agents remain selected.
+
+## Commission agents on POS edit - 2026-12-23
+
+When you edit a POS bill, **Commission Agent** and **Commission Agent 2** follow their own **Default None** checkboxes in **Business Settings → Sale** for the bill's location. An unassigned field shows **None** when checked. Saved agents remain selected.
+
+## POS commission agent defaults - 2026-12-23
+
+POS uses the same **Default None** settings as direct sales. Under **Business Settings → Sale**, select the register location, tick either or both agent checkboxes and click **Update Settings**. Reopen POS to see **None** under each enabled agent label.
+
+## Commission agent defaults - 2026-12-23
+
+In **Business Settings → Sale**, choose the location and set either commission agent to a selectable list. Tick **Default None** for each dropdown you want to start unassigned and click **Update Settings**. On new direct sales, quotations and sales orders, choose an agent only when needed or required.
+
+## Linked records in encoded builds - 2026-12-23
+
+Install the matching application and module update together. Existing links, including those between attachments and their owners, use the saved records. No data import is needed for this fix.
+
+## Attendance by shift - 2026-12-23
+
+With access to all attendance, open **Attendance → Attendance by shift** and choose a date with a recorded shift clock-in. Check employee names under **Present** and **Absent**.
+
+## Product notes - 2026-12-23
+
+With permission to edit notes, open **Products → Products Note** and select **Edit** on an existing note. The **Product** field shows the saved product name and SKU.
+
+## Subscription details - 2026-12-23
+
+With package subscription access, open **Package Subscription → All Subscriptions** and select **View** on a saved subscription. The details show the linked package name.
+
+## Workstation login - 2026-12-23
+
+- If an active business was incorrectly reported as inactive, install the updated workstation build. Enter your **Username** and **Password** and select **Login**. Users with login access can sign in with their existing accounts.
+
+## Zero-balance draft and quotation conversion - 2026-12-23
+
+- Check that the saved sale and return offset each other and the total is 0.00. From **Drafts List** or **Quotations List**, choose **Actions → Convert to invoice** and confirm. A settled exchange shows **Paid** without adding a payment.
+
+## Zero-balance exchanges on Add Sale and Edit Sale - 2026-12-23
+
+- Enter the sale and return on separate lines. Check that **Total Payable** is 0.00, choose **Final** and save without adding a payment. When editing, check any existing payments before saving.
+
+## Zero-balance POS exchanges - 2026-12-23
+
+- Enter the replacement with a positive quantity and the returned item with a negative quantity. When **Total Receivable** is 0.00, tap **Cash** or choose **Multiple Pay**, leave all amounts at 0.00 and tap **Save**. No payment is required.
+
+## Stock adjustment guide clarification - 2026-12-23
+
+- The **Stock Management** guide explains how to verify grouped variations, physical counts and any recovery amount before saving. Choose the location and type first. Changing either clears the rows.
+
+## Encoded Build - 2026-12-23
+
+- When updating an encoded installation, use the build for your authorized domain. Check that the main site and each configured shop subdomain open after the update.
+
+## Business names on sales - 2026-12-23
+
+- Choose a business customer in **Add Sale** or reopen an invoice in **Edit Sale**. Check the business name and customer ID before saving.
+
+## Business names on returns - 2026-12-23
+
+- Select the original sale when applicable. Check the name on the return form, then open the saved return and its print preview.
+
+## Tax-inclusive POS prices - 2026-12-23
+
+- Check **Business Settings → POS → Is Tax Inclusive on POS?** for the selling location. With an inclusive price of 1.90, the unit price can show 1.90 with tax already included.
+
+## Credit limits at POS checkout - 2026-12-23
+
+- For a **0.00** credit limit, cover the full total with one or more payments. Subtract any change from the tendered amount. A blank credit limit leaves credit unrestricted by this setting.
+
+## Credit limits on direct sales - 2026-12-23
+
+- Choose **Final** and compare the total with saved and new payments. If you cannot enter payments, have an authorized user record any shortfall.
+
+## Draft and quotation conversion - 2026-12-23
+
+- If a zero-limit customer still owes money, open the document for editing, enter full payment and finalize. A zero total needs no payment.
+
+## Sales order fulfillment - 2026-12-23
+
+- Select the order for the same customer in **Add Sale**. Verify the quantities invoiced now and cover the resulting total for a zero-limit customer. Check which payments actually appear on the invoice.
+
+## Resuming a suspended sale - 2026-12-23
+
+- Open **View Suspended Sales**, resume the bill and recheck the total. For a zero-limit customer, collect the full remaining balance before finalizing.
+
+## Dojo card payments - 2026-12-23
+
+- If a card payment succeeds but the sale fails to save, check the terminal result and invoice before trying again. Avoid a second charge. A declined or cancelled payment leaves the sale unsubmitted.
+
+## Business names at POS - 2026-12-22
+
+- Open the business contact and check **Business Name**. Select it again at POS or start a new sale to verify the default walk-in name.
+
+## Cancelled invoices in customer ledgers - 2026-12-22
+
+- Open **Contacts → View → Ledger** and choose the reporting period. Use **Sales List** to look up the cancelled document itself.
+
+## Customer balances and collections - 2026-12-22
+
+- Refresh the customer list and reopen the payment screen if a selected invoice was cancelled. Select only outstanding invoices.
+
+## Dashboard sales and dues - 2026-12-22
+
+- Refresh the dashboard and compare the same dates and locations in the sales report. Check cancellation status when reconciling a difference.
+
+## Sales and profit reports - 2026-12-22
+
+- Run both reports for the same location and dates. Check valid returns separately when comparing sales with gross profit.
+
+## Cancelled invoices and stock - 2026-12-22
+
+- Check the item’s **Product Stock History** at the selling location. After reindexing, check the running quantity and any separate return movements.
+
+## Sale rounding method - 2026-12-22
+
+- In **Business Settings → Sales**, set **Amount rounding method** and the increment. Save and check **Round Off** on a new sale. With a 0.50 step, 12.30 becomes 12.50 with Nearest or Up and 12.00 with Down.
+
+## Supplier invoice discounts - 2026-12-22
+
+- Enable **Ledger Discount 3** for the location. In the supplier ledger choose **Add Invoice Discount**, load the purchases and review the amount. Reindex affected products to reflect the revised costs in margin reports.
+
+## Editing and reindexing discounts - 2026-12-22
+
+- Review the invoice list before submitting an edit. If reindexing stops after the discount was saved, resume the reindex without saving the discount again.
+
+## Recalculate Ledger Discount 3 - 2026-12-22
+
+- In **Business Settings → Contact**, open **Recalculate Ledger Discount 3**. If zero need correction, close the preview and review any skipped entries. Otherwise review the changes, choose automatic reindexing if needed, confirm and select **Apply corrections**.
+
+## Customer invoice discounts - 2026-12-22
+
+- From the customer ledger choose **Add Invoice Discount** and select eligible final sales. Review the amount before tax and invoice-wide discounts, excluding returns and free units. Save and check profit for the original sale dates. No stock reindex is needed.
+
+## Scale prefixes in the SKU field - 2026-12-22
+
+- Enter the entire SKU and press **Enter**. A normal SKU beginning with 22 still works when 22 is the scale prefix. If the code is missing, acknowledge the warning and scan again.
+
+## Scale prefixes in product search - 2026-12-22
+
+- With SKU search enabled, enter the full code in **Enter Product name / SKU / Scan bar code**. For a partial name or SKU, choose the intended suggestion explicitly.
+
+## Warehouse stock and expiry reports - 2026-12-22
+
+- Open **Warehouses → Reports**, choose a warehouse and compare **Stock Summary** with stock for the same products. Use the expiry period to narrow the remaining lots.
+
+## Warehouse movements and transfers - 2026-12-22
+
+- Filter movements and transfers by the same warehouse and period. Check the source for issues and the destination for receipts.
+
+## Warehouse expiry visibility - 2026-12-22
+
+- In **Business Settings → Product**, check **Enable Product Expiry**. Save and reopen warehouse stock and the reports menu.
+
+## Warehouse lot visibility - 2026-12-22
+
+- Check **Enable Lot Number** under **Business Settings → Product**. Expiry dates can remain visible when lot numbers are hidden.
+
+## Lot numbers on transfers - 2026-12-22
+
+- After changing lot tracking, reopen the transfer and its print preview to check the columns.
+
+## Product location filters - 2026-12-22
+
+- In **Products → Report Filters**, choose **All** for the permitted list or **None** for products without a location assignment. Compare the filtered count.
+
+## Warehouse locations in Products - 2026-12-22
+
+- Choose the warehouse under **Products → Report Filters → Business Location**. Check the on-hand quantity against that warehouse’s stock.
+
+## Single-product selling prices - 2026-12-22
+
+- Find the exact SKU and compare **Selling Price** with **Edit** using the same tax display. Check **Last Cost** separately.
+
+## Selling price group controls - 2026-12-22
+
+- Check **Selling Price Groups** first. Once a group is available, check your column preferences if the group column remains hidden.
+
+## Saved column visibility - 2026-12-22
+
+- Open **Profile → Column Visibility**, change the required columns and save. Reopen the list to check the saved layout. Use the profile for persistent choices.
+
+## Workstation staff downloads - 2026-12-22
+
+- After downloading users, check the affected profile. A user who can sign in needs a valid role for the business. Correct any rejected staff record and retry.
 
 ## Workstation Transaction Synchronization - 2026-12-22
 
@@ -13,6 +378,94 @@
 ## Workstation Sales and Cash Register Sync - 2026-12-22
 
 - When syncing sales, a missing cloud cash register or Connector route is reported as a pending register-close warning with the register ID. Check the sales result and verify the invoices in the cloud; investigate the register and Connector API before retrying. The register remains pending until it is successfully closed in the cloud.
+
+## Stock reindex progress - 2026-12-21
+
+- Open notifications and compare the item number and location over time. Check the job status before starting another run.
+
+## Cancelling a stock reindex - 2026-12-21
+
+- Click **Cancel** on the intended notification and wait for **Cancelled**. If a complete rebuild is required, start a new run only after the earlier one has stopped.
+
+## Rebuilt stock costs and returns - 2026-12-21
+
+- After completion, run **Profit / Loss** for the same period and location. Check linked returns against the original purchase cost and standalone returns against their saved cost.
+
+## Customer IDs in Sales List - 2026-12-19
+
+- In **Sales List**, point to **Customer Name** in the invoice row to distinguish customers with similar names.
+
+## Download invoice products as Excel - 2026-12-19
+
+- Choose **Sales List → Actions → Download Excel**, then **Add Sale → Import Products**. Review the lines, select the customer and verify tax and payments before saving a new invoice.
+
+## Imported prices and discounts - 2026-12-19
+
+- Check base-unit quantities and prices. Free units use separate zero-price rows. Fixed or combined discounts can appear as a net price with zero additional discount.
+
+## WooCommerce order sync - 2026-12-17
+
+- Retry the affected order period and compare order numbers near the start and end of the period with WooCommerce.
+
+## Expense payment accounts - 2026-12-17
+
+- Check the method mapping in **Business Locations → Edit**. In **Payment Account Report**, filter by **Not Linked** and review older payments individually before linking.
+
+## Missing products during download - 2026-12-17
+
+- Run **Synchronization → Download Synchronization → Products → Sync** and wait for completion. Compare both lists with matching location and status filters, then search for any missing SKU.
+
+## Sales totals and payment status during sync - 2026-12-17
+
+- Run **Upload Synchronization → Sales → Sync**. Compare the same workstation and dates, including invoice totals, payments and balances. Review any invoices still pending.
+
+## Sales sync retries - 2026-12-17
+
+- Allow the first manual check to finish. If older invoices cannot be verified, update the cloud Connector and retry **Sales**. Check the invoice before entering another payment.
+
+## Default location on Add Sale - 2026-12-17
+
+- Set **Users → Settings → Interface → Default Location** for the intended user. Reopen **Add Sale** and confirm the location before saving if a warning appears.
+
+## Location license coverage - 2026-12-17
+
+- If a preferred branch is unavailable, check the subscription’s location allowance and the user’s access. Select an eligible branch before entering the sale.
+
+## Cash register report performance - 2026-12-17
+
+- Choose dates and filters in the register report. Check the matching records and page through the results to inspect individual registers.
+
+## Stock reindex coordination - 2026-12-17
+
+- Check notifications for an existing job before requesting another. If it stays queued, ask the administrator to check the queue worker.
+
+## Browser receipt printing - 2026-12-15
+
+- Choose **Hardware Setup → Printers → Receipt printer → Browser based** and save on this till. Use a checkout that prints receipts. Save-only and suspended sales do not trigger this preview.
+
+## Restoring a customer display - 2026-12-15
+
+- Allow pop-ups and window management when prompted. Move the display to the second monitor, close POS and reopen in the same browser profile. Reconnect the monitor if needed.
+
+## Classic receipt amounts - 2026-12-14
+
+- Preview a Classic invoice with item taxes and check **Amount**, **Sales Tax Rate**, tax payable and the inclusive value in sequence.
+
+## Fractional unit tax - 2026-12-14
+
+- Check the line tax on a multi-unit sale. At 18% on 1,725.00, each unit carries 310.50 tax. For 1,286 units the tax is 399,303.00.
+
+## Product history by location - 2026-12-14
+
+- Open **Product Stock History** and select the branch tab. A history tab can remain available for review even when you cannot reindex that branch.
+
+## Editing drafts in Big Buttons - 2026-12-14
+
+- Open the draft from the list, check the restored items and choose whether to save the draft again or finalize the sale.
+
+## Big Buttons exit - 2026-12-14
+
+- Save any cart you need to keep, then tap **EXIT**. Use **Logout** to end the session.
 
 ## Draft on Big Buttons - 2026-12-14
 
@@ -58,7 +511,7 @@
 
 ## Stock Adjustment Product Groups - 2026-12-11
 
-- On **Add Stock Adjustment**, select a business location, search for a variable product, and choose **Group (All)**. Review the quantity or count for each variation before saving.
+- On **Add Stock Adjustment**, choose the location and type, search for the variable product and choose **Group (All)** if offered. Wait for loading and compare the rows with your list. Check quantities or enter each physical count for **Stock Take**. Review differences and any recovery amount before saving.
 
 ## Copy Quotation - 2026-12-11
 

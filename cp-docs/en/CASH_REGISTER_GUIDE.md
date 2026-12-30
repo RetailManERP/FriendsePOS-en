@@ -106,6 +106,8 @@ When closing the register, you can break down the cash by denomination:
 
 ## Viewing Register History
 
+Check the location and station IDs before opening a workstation register. New register numbers include both IDs. Existing numbers remain unchanged. Filter **Register Report** by date before paging through totals. If synchronization reports a pending register close, check the register ID and cloud Connector separately from the sales upload.
+
 To see past register sessions:
 
 1. Go to **Cash Register** from the left sidebar (or **Reports → Register Report**).

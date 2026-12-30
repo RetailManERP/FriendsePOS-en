@@ -34,6 +34,33 @@
 
 On the **Discounts** list, the **No. of Usage** column shows how many sales entries have used each discount.
 
+### How to save a held customer discount
+
+Held discounts are informational schedules. They do not apply a discount to a current sale, POS transaction, or existing invoice.
+
+Before you start, an administrator must tick **Enable Held Discounts and Report** under **Business Settings → Sale** and click **Update Settings** for a location you can access. This setting is off by default. POS-only businesses use the **POS** tab. Schedules are shared across the business and remain saved when the setting is off.
+
+1. Sign in with **Add/Edit/Delete Discount** permission.
+2. Open **Sales → Held Discounts** (or **POS → Held Discounts** for POS-only businesses) and select **Create Held Discount**. The form displays **Customers** and a row for each product category.
+3. Enter a **Discount name** and select one or more **Customers**.
+4. Choose **Start Date**, the first sale date to count. A new discount starts today by default. You can choose a past date to include earlier invoices.
+5. Choose **End Date** on or after the start. Choose the same date for a single day, or leave it blank for **No Limit**. The entire end day counts.
+6. In the product category table, enter a **Discount %age** for each category. Values start at **0** and must be between **0** and **100**.
+7. Select **Save** in the main footer. The list shows both dates and the new discount is **Active**.
+8. To change a schedule, select **Edit**, review its dates, customers and percentages, then select **Update** in the main footer. On either form, **Cancel** returns to **Held Discounts** without saving. The footer stays visible while you scroll through the category list.
+9. Use **Deactive** to stop the report calculation or **Activate** to calculate again for the full saved period. Select **Delete** to remove the schedule.
+
+If the list shows **Set Start Date**, select **Edit**, choose a start date and select **Update**. Until then, the report shows zero sales for that schedule. Editing dates or percentages recalculates the report for the saved period without changing any invoice.
+
+### Review saved held discount values
+
+1. Sign in with **View Discounts Report** permission and access to a location with **Enable Held Discounts and Report** turned on.
+2. Open **Reports → Sales Reports → Held Discount Report**.
+3. On **Details**, search for the discount or customer. Check **Start Date**, **End Date** and **Status**, then review **Invoice Count**, **Sales Amount (excl. tax)**, **Discount %age** and **Held Discount Amount** for each category.
+4. Select **Summary** for one row per customer. Search by **Customer ID** or name. Each invoice counts once across categories, and **Filtered Total** includes all matching customers across pages.
+
+Both tabs count only enabled locations you can view. On **Details**, each finalized invoice counts once per matching category. The held amount is the category's net sales before tax multiplied by its percentage. At **0%**, the held amount is zero even when the category has sales.
+
 ### How to Apply a Discount at POS
 
 There are two ways:

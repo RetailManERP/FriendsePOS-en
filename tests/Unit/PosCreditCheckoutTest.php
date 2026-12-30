@@ -2,10 +2,12 @@
 
 namespace Tests\Unit;
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DojoPaymentController;
 use App\Http\Controllers\SellPosController;
 use App\Transaction;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -294,6 +296,138 @@ class PosCreditCheckoutTest extends TestCase
         $this->assertSame(2, DB::table('transaction_payments')->count());
     }
 
+    private function setUpExchangeTables(): void
+    {
+        Event::fake();
+        session(['business.enabled_modules' => []]);
+        DB::statement('ALTER TABLE transaction_payments ADD updated_at TEXT');
+        DB::connection()->getPdo()->sqliteCreateFunction('IF', fn ($condition, $yes, $no) => $condition ? $yes : $no, 3);
+        DB::statement('ALTER TABLE transaction_payments ADD is_return INTEGER DEFAULT 0');
+        DB::statement('CREATE TABLE transactions (id INTEGER PRIMARY KEY, business_id INTEGER, contact_id INTEGER,
+            type TEXT, sub_type TEXT, status TEXT, payment_status TEXT, exchange_rate NUMERIC, total_before_tax NUMERIC, tax_amount NUMERIC,
+            final_total NUMERIC, updated_at TEXT, deleted_at TEXT)');
+        DB::statement('CREATE TABLE transaction_sell_lines (id INTEGER PRIMARY KEY, transaction_id INTEGER,
+            parent_sell_line_id, children_type, product_id, variation_id, quantity, foc_quantity, unit_price_before_discount,
+            unit_price, line_discount_type, line_discount_amount, line_discount2_type, line_discount2_amount, item_tax,
+            tax_id, unit_price_inc_tax, sell_line_note, user_product_name, foc_sub_unit_id, sub_unit_id, discount_id,
+            res_service_staff_id, res_line_order_status, so_line_id, stock_pl_id, serial_number, imei_numbers,
+            secondary_unit_quantity, product_set_name, product_set_order, custom_blind_data, product_bookings, created_at, updated_at, deleted_at)');
+    }
+
+    private function exchangeProducts(): array
+    {
+        $line = ['unit_price' => '550.00', 'unit_price_inc_tax' => '550.00', 'item_tax' => 0, 'tax_id' => null,
+            'product_type' => 'single', 'foc_quantity' => 0, 'foc_base_unit_multiplier' => 1];
+        return [
+            ['product_id' => 1, 'variation_id' => 1, 'quantity' => '1'] + $line,
+            ['product_id' => 2, 'variation_id' => 2, 'quantity' => '-1'] + $line,
+        ];
+    }
+
+    public function test_equal_exchange_stays_paid_without_collecting_cash_or_split_payments(): void
+    {
+        $this->setUpExchangeTables();
+        $util = app(\App\Utils\TransactionUtil::class);
+        $products = $this->exchangeProducts();
+        foreach ([1 => ['cash'], 2 => ['cash', 'card', 'bank_transfer']] as $id => $methods) {
+            $input = $this->input(0, 0);
+            $input['products'] = $products;
+            $input['final_total'] = '0.00';
+            $input['payment'] = array_map(fn ($method) => ['method' => $method, 'amount' => '0.00'], $methods);
+            $this->assertNull($this->check($input));
+            DB::table('transactions')->insert(['id' => $id, 'type' => 'sell', 'status' => 'final',
+                'contact_id' => 6, 'business_id' => 3, 'total_before_tax' => 0, 'final_total' => 0]);
+            $sale = Transaction::findOrFail($id);
+            $util->createOrUpdateSellLines($sale, $products, 3);
+            $sale->refresh();
+            $this->assertEquals([1, -1], $sale->sell_lines()->orderBy('id')->pluck('quantity')->all());
+            $this->assertEquals(0, $sale->total_before_tax);
+            $this->assertEquals(0, $sale->final_total);
+            $util->createOrUpdatePaymentLines($sale, $input['payment'], 3, 4);
+            $this->assertSame(0, $sale->payment_lines()->count());
+            $sale->payment_status = $util->calculatePaymentStatus($id, $sale->final_total);
+            $this->assertSame('paid', $sale->payment_status);
+            $guard = new \ReflectionMethod(SellPosController::class, 'savedSaleCreditError');
+            $this->assertNull($guard->invoke(app(SellPosController::class), $sale));
+        }
+
+        // Equal item counts alone do not settle a higher-priced replacement.
+        $input['products'][0]['unit_price'] = $input['products'][0]['unit_price_inc_tax'] = '551.00';
+        $input['final_total'] = '1.00';
+        $this->assertSame(0, $this->check($input)['success']);
+    }
+
+    public function test_direct_sale_creates_and_edits_a_zero_balance_exchange(): void
+    {
+        $this->setUpExchangeTables();
+        $this->salesUser(true);
+        DB::statement('CREATE TABLE products (id INTEGER PRIMARY KEY, deleted_at TEXT)');
+        DB::statement('CREATE TABLE warranties (id INTEGER PRIMARY KEY, deleted_at TEXT)');
+        DB::statement('CREATE TABLE sell_line_warranties (sell_line_id INTEGER, warranty_id INTEGER)');
+
+        $util = app(\App\Utils\TransactionUtil::class);
+        $products = $this->exchangeProducts();
+        $sale = null;
+        $credit = app(ContactController::class);
+        $controller = app(SellPosController::class);
+        $calculate = new \ReflectionMethod($controller, 'setCalculatedFinalTotal');
+        foreach (['create', 'edit'] as $action) {
+            $input = ['status' => 'final', 'is_direct_sale' => 1, 'contact_id' => 6, 'location_id' => 3,
+                'products' => $products, 'final_total' => '0.00', 'payment' => [['method' => 'cash', 'amount' => '0.00']]];
+            $totals = app(\App\Utils\ProductUtil::class)->calculateInvoiceTotal($products, null);
+            $this->assertEquals(0, $totals['final_total']);
+            request()->replace(['contact_id' => 6, 'final_amount' => '0.00', 'amount' => '0.00',
+                'exclude_transaction_id' => $sale?->id ?? 0]);
+            $this->assertNull($credit->checkCreditLimit(request())->getData()->msg);
+            $calculate->invokeArgs($controller, [&$input, $totals]);
+            $this->assertEquals(0, $input['final_total']);
+            $this->assertNull($this->check($input, $sale, true));
+            if ($action === 'create') {
+                DB::table('transactions')->insert(['id' => 1, 'type' => 'sell', 'status' => 'final', 'exchange_rate' => 1,
+                    'contact_id' => 6, 'business_id' => 3, 'total_before_tax' => $totals['total_before_tax'],
+                    'final_total' => $input['final_total']]);
+                $sale = Transaction::findOrFail(1);
+                $util->createOrUpdateSellLines($sale, $products, 3);
+            } else {
+                $this->assertSame([], $util->createOrUpdateSellLines($sale, $products, 3, true, 'final'));
+            }
+            $util->createOrUpdatePaymentLines($sale, $input['payment'], 3, 4);
+            $sale->refresh();
+            $lines = $sale->sell_lines()->orderBy('id')->get();
+            $this->assertEquals([1, -1], $lines->pluck('quantity')->all());
+            $this->assertEquals(0, $sale->final_total);
+            $this->assertSame('paid', $util->calculatePaymentStatus($sale->id, $sale->final_total));
+            $this->assertSame(0, $sale->payment_lines()->count());
+            $input['products'][0]['unit_price'] = $input['products'][0]['unit_price_inc_tax'] = '551.00';
+            $unbalanced = app(\App\Utils\ProductUtil::class)->calculateInvoiceTotal($input['products'], null);
+            $calculate->invokeArgs($controller, [&$input, $unbalanced]);
+            $this->assertEquals(1, $input['final_total']);
+            $this->assertSame(0, $this->check($input, $action === 'create' ? null : $sale, true)['success']);
+            if ($action === 'create') {
+                foreach ($lines as $i => $line) {
+                    $products[$i]['transaction_sell_lines_id'] = $line->id;
+                }
+                $products[1]['sell_line_note'] = 'Exchange return';
+            } else {
+                $this->assertSame('Exchange return', $lines[1]->sell_line_note);
+            }
+        }
+    }
+
+    public function test_zero_draft_review_counts_returns_and_excludes_free_units(): void
+    {
+        $draft = $this->edit();
+        $draft->status = 'draft';
+        $draft->final_total = 0;
+        $sale = (object) ['quantity' => 2, 'foc_quantity' => 1, 'unit_price_inc_tax' => 550];
+        $return = (object) ['quantity' => -1, 'foc_quantity' => 0, 'unit_price_inc_tax' => 550];
+        $draft->setRelation('sell_lines', collect([$sale, $return]));
+        $util = app(\App\Utils\TransactionUtil::class);
+        $this->assertFalse($util->draftNeedsTotalReview($draft));
+        $return->unit_price_inc_tax = 549;
+        $this->assertTrue($util->draftNeedsTotalReview($draft));
+    }
+
     public function test_precommit_guard_uses_recorded_payments_net_of_change(): void
     {
         DB::connection()->getPdo()->sqliteCreateFunction('IF', fn ($condition, $yes, $no) => $condition ? $yes : $no, 3);
@@ -313,6 +447,72 @@ class PosCreditCheckoutTest extends TestCase
         $this->assertNull($guard->invoke($controller, $sale));
     }
 
+    public function test_equal_exchange_converts_from_both_draft_and_quotation_without_payment(): void
+    {
+        $this->setUpExchangeTables();
+        $user = $this->createMock(\App\User::class);
+        $user->method('can')->with('sell.create')->willReturn(true);
+        auth()->setUser($user);
+        session(['business.enabled_modules' => ['pos_sale']]);
+        foreach (['is_direct_sale', 'is_quotation', 'sub_status', 'location_id', 'invoice_no', 'transaction_date'] as $column) {
+            DB::statement("ALTER TABLE transactions ADD $column");
+        }
+        DB::statement('CREATE TABLE system (key TEXT, value TEXT)');
+        DB::statement('CREATE TABLE users (business_id INTEGER, crm_contact_id INTEGER, cmmsn_percent NUMERIC, deleted_at TEXT)');
+        DB::statement('CREATE TABLE crm_contact_person_commissions (transaction_id INTEGER)');
+        DB::statement('CREATE TABLE products (id INTEGER PRIMARY KEY, business_id INTEGER, type TEXT, enable_stock INTEGER, deleted_at TEXT)');
+        DB::statement('CREATE TABLE variations (id INTEGER PRIMARY KEY, deleted_at TEXT)');
+        DB::statement('CREATE TABLE variation_location_details (id INTEGER PRIMARY KEY, location_id INTEGER,
+            product_id INTEGER, variation_id INTEGER, qty_available NUMERIC, updated_at TEXT, deleted_at TEXT)');
+        DB::statement("INSERT INTO products VALUES (1,3,'single',1,NULL),(2,3,'single',1,NULL)");
+        DB::statement('INSERT INTO variations VALUES (1,NULL),(2,NULL)');
+        DB::statement('INSERT INTO variation_location_details VALUES (1,3,1,1,10,NULL,NULL),(2,3,2,2,10,NULL,NULL)');
+
+        // Exercise the real conversion, credit checks, payment status and stock changes in SQLite.
+        $this->partialMock(\App\Utils\TransactionUtil::class, function ($mock) {
+            $mock->shouldReceive('getInvoiceNumber')->twice()->andReturn('INV-1', 'INV-2');
+            $mock->shouldReceive('mapPurchaseSell')->twice();
+            $mock->shouldReceive('activityLog')->twice();
+        });
+        $this->mock(\App\Utils\BusinessUtil::class, function ($mock) {
+            $mock->shouldReceive('getDetails')->andReturn((object) ['pos_settings' => '{}']);
+            $mock->shouldReceive('normalizePosSettings')->andReturn([]);
+        });
+        $this->mock(\App\Utils\CashRegisterUtil::class)->shouldReceive('countOpenedRegister')->andReturn(1);
+        $this->mock(\App\Utils\NotificationUtil::class)->shouldReceive('autoSendNotification')->twice();
+        $controller = app(SellPosController::class);
+
+        foreach ([1 => false, 2 => true] as $id => $quotation) {
+            DB::table('transactions')->insert([
+                'id' => $id, 'business_id' => 3, 'location_id' => 3, 'contact_id' => 6, 'type' => 'sell',
+                'status' => 'draft', 'is_direct_sale' => $quotation, 'is_quotation' => $quotation,
+                'sub_status' => $quotation ? 'quotation' : null, 'invoice_no' => $quotation ? 'QT-2' : 'DR-1',
+                'total_before_tax' => 0, 'final_total' => 0, 'payment_status' => 'due',
+            ]);
+            foreach ($this->exchangeProducts() as $product) {
+                DB::table('transaction_sell_lines')->insert(['transaction_id' => $id,
+                    'product_id' => $product['product_id'], 'variation_id' => $product['variation_id'],
+                    'quantity' => $product['quantity'], 'unit_price_inc_tax' => $product['unit_price_inc_tax']]);
+            }
+            $before = Transaction::findOrFail($id)->sell_lines()->orderBy('id')->get()->toArray();
+            session()->forget('status');
+            $controller->convertToInvoice($id);
+            $this->assertSame(1, session('status.success'), session('status.msg', 'Conversion failed'));
+            $sale = Transaction::findOrFail($id);
+            $this->assertSame('final', $sale->status);
+            $this->assertSame("INV-$id", $sale->invoice_no);
+            $this->assertEquals(0, $sale->is_quotation);
+            $this->assertNull($sale->sub_status);
+            $this->assertEquals(0, $sale->final_total);
+            $this->assertSame('paid', $sale->payment_status);
+            $this->assertSame(0, $sale->payment_lines()->count());
+            $this->assertSame($before, $sale->sell_lines()->orderBy('id')->get()->toArray());
+            $this->assertEquals([10 - $id, 10 + $id], DB::table('variation_location_details')
+                ->orderBy('id')->pluck('qty_available')->all());
+            $this->assertSame(0, DB::transactionLevel());
+        }
+    }
+
     public function test_one_click_conversion_checks_recorded_payments_and_leaves_rejected_documents_alone(): void
     {
         $user = $this->createMock(\App\User::class);
@@ -330,17 +530,20 @@ class PosCreditCheckoutTest extends TestCase
             (3,3,6,'sell','draft',0,'DR-3',NULL,0,NULL),
             (4,3,6,'sales_order','partial',0,'SO-4','paid',100,NULL),
             (5,3,6,'sell','draft',0,'DR-5','paid',10,NULL),
-            (6,3,7,'sell','draft',0,'DR-6',NULL,10,NULL)");
+            (6,3,7,'sell','draft',0,'DR-6',NULL,10,NULL),
+            (7,3,6,'sell','draft',0,'DR-7',NULL,1,NULL),
+            (8,3,6,'sell','draft',1,'QT-8',NULL,0,NULL)");
         DB::statement('ALTER TABLE transactions ADD sales_order_ids TEXT');
         DB::table('transactions')->whereIn('id', [5, 6])->update(['sales_order_ids' => '[4]']);
-        DB::statement('INSERT INTO transaction_sell_lines VALUES (1,3,2,5,NULL)');
+        DB::statement('INSERT INTO transaction_sell_lines VALUES (1,3,2,5,NULL),
+            (2,7,1,551,NULL),(3,7,-1,550,NULL),(4,8,1,551,NULL),(5,8,-1,550,NULL)');
         DB::statement('INSERT INTO transaction_payments (id,transaction_id,amount,is_return) VALUES (1,2,11,0),(2,2,1.01,1)');
         $controller = app(SellPosController::class);
         request()->replace(['amount' => 10, 'final_amount' => 10, 'payment' => [['amount' => 10]]]);
         $before = DB::table('transactions')->orderBy('id')->get();
         $payments = DB::table('transaction_payments')->orderBy('id')->get();
         foreach ([1 => 'Credit Limit', 2 => 'Credit Limit', 3 => 'saved total is zero',
-            5 => 'Credit Limit', 6 => 'invoice customer'] as $id => $message) {
+            5 => 'Credit Limit', 6 => 'invoice customer', 7 => 'Credit Limit', 8 => 'saved total is zero'] as $id => $message) {
             session()->forget('status');
             $controller->convertToInvoice($id);
             $this->assertSame(0, session('status.success'));

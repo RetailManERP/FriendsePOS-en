@@ -282,6 +282,10 @@ Use the search bar above the cards to quickly find packages by name. The search 
 
 ---
 
+## View a business's subscription details
+
+With **Access package subscriptions** permission, open **Package Subscription** for your business. Find **All Subscriptions** and select **View** on an existing entry. Check the package name against the selected row. The details use the package linked to that subscription, even if it is no longer offered for new subscriptions.
+
 ## Subscriptions
 
 Navigate to **Superadmin → Package Subscription** to manage all subscriptions across your platform.
